@@ -310,5 +310,10 @@
   "legendary-ability-details": "Legendary Ability Details...",
   "flat-footed-abbr": "FLAT",
   "flat-footed": "Flat-Footed",
-  "na-abbr": "N/A"
+  "na-abbr": "N/A",
+  "innate-spell": "Innate Spell",
+  "complex-spell": "Complex Spell",
+  "reset-manually": "Reset Manually",
+  "memory:": "Memory",
+  "copies:": "Copies"
 }

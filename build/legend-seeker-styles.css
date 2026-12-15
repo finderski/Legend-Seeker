@@ -23,6 +23,7 @@
   --light-condition: #E3D2A6;
   --cream: #F8FAFC;
   --magic: #2F5496;
+  --dark-magic: #27467C;
   --critical: #005700;
   --emote-bg: #f5e4d3;
   --emote-text: #653e10;
@@ -2937,6 +2938,44 @@ label.buttonStyle {
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .slots .slotDivider {
   align-self: center;
 }
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes {
+  width: 100%;
+  display: flex;
+  flex-flow: row nowrap;
+  column-gap: 5px;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes label.pillButton,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes label.pillButton {
+  border: 2px solid var(--ink);
+  border-radius: 0 5px 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes label.pillButton span,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes label.pillButton span {
+  font-family: var(--mainBody);
+  font-size: 1.2em;
+  font-weight: 500;
+  text-transform: none;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes label.pillButton:hover,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes label.pillButton:hover {
+  background-color: var(--ink);
+  color: var(--parchment);
+  cursor: pointer;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes .isInnate[value="1"] + .pillButton,
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes .isComplex[value="1"] + .pillButton,
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes .manualReset[value="1"] + .pillButton,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes .isInnate[value="1"] + .pillButton,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes .isComplex[value="1"] + .pillButton,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .specialTypes .manualReset[value="1"] + .pillButton {
+  background-color: var(--dark-magic);
+  border-color: var(--dark-magic);
+  color: var(--parchment);
+}
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .school,
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .school {
   width: 40%;
@@ -2951,8 +2990,8 @@ label.buttonStyle {
 }
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .school .spellSchoolDropdown,
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .school .spellSchoolDropdown {
-  color: var(--magic);
-  font-size: 1.45em;
+  color: var(--dark-magic);
+  font-size: 1.2em;
   font-family: var(--mainBody);
   font-style: italic;
   font-weight: 900;

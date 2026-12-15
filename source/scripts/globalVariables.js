@@ -17,6 +17,9 @@ const listOfSklls = ['acrobatics','climb','craft-alchemy','craft-armorsmithing',
 const damageFields = ["repeating_weapons_weapon-half-level", "repeating_weapons_weapon-damage-dice", "repeating_weapons_weapon-damage-attribute-mod", "repeating_weapons_damage-attribute-mod-value", "repeating_weapons_weapon-damage-misc-mod"];
 const atkFields = ["repeating_weapons_weapon-base-attack-bonus", "repeating_weapons_weapon-atk-bonus", "repeating_weapons_weapon-misc-mod"];
 
+// For Spells
+const spellTierDCs = [[10,20,30], [[10,15,20],[15,20,25]], [[15,20,25],[20,25,30]], [[20,25,30],[25,30,35]], [[25,30,35],[30,35,40]], [[30,35,40],[35,40,45]], [30,35,40]];
+
 // Size Modifiers
 const sizeModifiers = {
     fine: {
