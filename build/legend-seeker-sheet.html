@@ -737,6 +737,59 @@
       <div class="spells"> 
         <!-- Styles are in _spellsAndWeapons.scss-->
         <h2 class="headerLabel" data-i18n="spells">Spells</h2>
+        <div class="config"> 
+          <label class="cog">
+            <input class="hiddenInput" type="checkbox" name="attr_spells_config_toggle"/><span class="configIcon">y</span>
+          </label>
+        </div>
+        <input class="hideSection" type="hidden" name="attr_spells_config_toggle" value="0"/>
+        <div class="spellsConfigSection">
+          <div class="configDropDown">
+            <label class="fieldLabelAbove" data-i18n="favored-school">Favored School</label>
+            <select class="ls-Dropdown spellSchoolDropdown favored" name="attr_favored-school">
+              <option value="none-selected" data-i18n="none-selected">None Selected</option>
+              <option value="abjuration" data-i18n="abjuration">Abjuration</option>
+              <option value="conjuration" data-i18n="conjuration">Conjuration</option>
+              <option value="divination" data-i18n="divination">Divination</option>
+              <option value="enchantment" data-i18n="enchantment">Enchantment</option>
+              <option value="evocation" data-i18n="evocation">Evocation</option>
+              <option value="illusion" data-i18n="illusion">Illusion</option>
+              <option value="necromancy" data-i18n="necromancy">Necromancy</option>
+              <option value="transmutation" data-i18n="transmutation">Transmutation</option>
+            </select>
+          </div>
+          <div class="configDropDown">
+            <label class="fieldLabelAbove" data-i18n="unfavored-school-1">Unfavored School 1</label>
+            <select class="ls-Dropdown spellSchoolDropdown unfavored" name="attr_unfavored-school-1">
+              <option value="none-selected" data-i18n="none-selected">None Selected</option>
+              <option value="abjuration" data-i18n="abjuration">Abjuration</option>
+              <option value="conjuration" data-i18n="conjuration">Conjuration</option>
+              <option value="divination" data-i18n="divination">Divination</option>
+              <option value="enchantment" data-i18n="enchantment">Enchantment</option>
+              <option value="evocation" data-i18n="evocation">Evocation</option>
+              <option value="illusion" data-i18n="illusion">Illusion</option>
+              <option value="necromancy" data-i18n="necromancy">Necromancy</option>
+              <option value="transmutation" data-i18n="transmutation">Transmutation</option>
+            </select>
+          </div>
+          <div class="configDropDown">
+            <label class="fieldLabelAbove" data-i18n="unfavored-school-2">Unfavored School 2</label>
+            <select class="ls-Dropdown spellSchoolDropdown unfavored" name="attr_unfavored-school-2">
+              <option value="none-selected" data-i18n="none-selected">None Selected</option>
+              <option value="abjuration" data-i18n="abjuration">Abjuration</option>
+              <option value="conjuration" data-i18n="conjuration">Conjuration</option>
+              <option value="divination" data-i18n="divination">Divination</option>
+              <option value="enchantment" data-i18n="enchantment">Enchantment</option>
+              <option value="evocation" data-i18n="evocation">Evocation</option>
+              <option value="illusion" data-i18n="illusion">Illusion</option>
+              <option value="necromancy" data-i18n="necromancy">Necromancy</option>
+              <option value="transmutation" data-i18n="transmutation">Transmutation</option>
+            </select>
+          </div>
+        </div>
+        <input class="showFavored" type="hidden" name="attr_favored-school" value="none-selected"/>
+        <input class="showUnfavored" type="hidden" name="attr_unfavored-school-1" value="none-selected"/>
+        <input class="showUnfavored" type="hidden" name="attr_unfavored-school-2" value="none-selected"/>
         <fieldset class="repeating_spells">
           <div class="spellContainer">
             <div class="button"> 
@@ -761,9 +814,11 @@
             </div>
             <div class="slots"> 
               <!-- label(class="fieldLabelAbove", data-i18n='spell-memory') Slots-->
-              <label class="fieldLabelAbove" data-i18n="memory">Memory</label>
-              <label class="fieldLabelAbove">/</label>
-              <label class="fieldLabelAbove" data-i18n="copies">Copies</label>
+              <div class="slotLabels">
+                <label class="fieldLabelAbove" data-i18n="memory">Memory</label>
+                <label class="fieldLabelAbove slotDivider">/</label>
+                <label class="fieldLabelAbove" data-i18n="copies">Copies</label>
+              </div>
               <input class="textField spellSlots" type="text" name="attr_spell-slot" value="" placeholder="1"/><span class="slotDivider">/</span>
               <input class="textField spellSlots" type="text" name="attr_spell-slot_max" value="" placeholder="1"/>
             </div>
@@ -783,7 +838,7 @@
             </div>
             <div class="school"> 
               <label class="fieldLabelAbove" data-i18n="school">School</label>
-              <select class="ls-Dropdown spellSchoolDropdown" name="attr_spell-school">
+              <select class="ls-Dropdown spellSchoolDropdown " name="attr_spell-school">
                 <option value="abjuration" data-i18n="abjuration">Abjuration</option>
                 <option value="conjuration" data-i18n="conjuration">Conjuration</option>
                 <option value="divination" data-i18n="divination">Divination</option>
@@ -800,12 +855,30 @@
             </div>
             <div class="tier"> 
               <label class="fieldLabelAbove" data-i18n="tier">Tier</label>
-              <input class="textField spellTier" type="text" name="attr_spell-tier" value="" data-i18n-placeholder="cantrip"/>
+              <input class="hidden" type="text" name="attr_spell-tier" value="" data-i18n-placeholder="cantrip"/>
+              <select class="ls-Dropdown spellDropdown" name="attr_tier-of-spell">
+                <option value="" data-i18n="select-tier">Select Tier</option>
+                <option value="0-0" data-i18n="tier-0">Tier 0</option>
+                <option value="1-0" data-i18n="tier-1-low">Tier 1 (Low)</option>
+                <option value="1-1" data-i18n="tier-1-high">Tier 1 (High)</option>
+                <option value="2-0" data-i18n="tier-2-low">Tier 2 (Low)</option>
+                <option value="2-1" data-i18n="tier-2-high">Tier 2 (High)</option>
+                <option value="3-0" data-i18n="tier-3-low">Tier 3 (Low)</option>
+                <option value="3-1" data-i18n="tier-3-high">Tier 3 (High)</option>
+                <option value="4-0" data-i18n="tier-4-low">Tier 4 (Low)</option>
+                <option value="4-1" data-i18n="tier-4-high">Tier 4 (High)</option>
+                <option value="5-0" data-i18n="tier-5">Tier 5</option>
+              </select>
             </div>
             <div class="config"> 
               <label class="cog">
                 <input class="hiddenInput" type="checkbox" name="attr_spell_config_toggle"/><span class="configIcon">y</span>
               </label>
+            </div>
+            <input class="showFavoredUnfavored" type="hidden" name="attr_spell-school" value="abjuration"/>
+            <div class="spellCosts"> 
+              <div class="favoredMod"><span>Favored Mod</span></div>
+              <div class="unfavoredMod"> <span>Unfavored Mod</span></div>
             </div>
             <input class="hideSection" type="hidden" name="attr_spell_config_toggle" value="0"/>
             <div class="spell-config">
@@ -2537,6 +2610,59 @@
       <div class="spells"> 
         <!-- Styles are in _spellsAndWeapons.scss-->
         <h2 class="headerLabel" data-i18n="spells">Spells</h2>
+        <div class="config"> 
+          <label class="cog">
+            <input class="hiddenInput" type="checkbox" name="attr_spells_config_toggle"/><span class="configIcon">y</span>
+          </label>
+        </div>
+        <input class="hideSection" type="hidden" name="attr_spells_config_toggle" value="0"/>
+        <div class="spellsConfigSection">
+          <div class="configDropDown">
+            <label class="fieldLabelAbove" data-i18n="favored-school">Favored School</label>
+            <select class="ls-Dropdown spellSchoolDropdown favored" name="attr_favored-school">
+              <option value="none-selected" data-i18n="none-selected">None Selected</option>
+              <option value="abjuration" data-i18n="abjuration">Abjuration</option>
+              <option value="conjuration" data-i18n="conjuration">Conjuration</option>
+              <option value="divination" data-i18n="divination">Divination</option>
+              <option value="enchantment" data-i18n="enchantment">Enchantment</option>
+              <option value="evocation" data-i18n="evocation">Evocation</option>
+              <option value="illusion" data-i18n="illusion">Illusion</option>
+              <option value="necromancy" data-i18n="necromancy">Necromancy</option>
+              <option value="transmutation" data-i18n="transmutation">Transmutation</option>
+            </select>
+          </div>
+          <div class="configDropDown">
+            <label class="fieldLabelAbove" data-i18n="unfavored-school-1">Unfavored School 1</label>
+            <select class="ls-Dropdown spellSchoolDropdown unfavored" name="attr_unfavored-school-1">
+              <option value="none-selected" data-i18n="none-selected">None Selected</option>
+              <option value="abjuration" data-i18n="abjuration">Abjuration</option>
+              <option value="conjuration" data-i18n="conjuration">Conjuration</option>
+              <option value="divination" data-i18n="divination">Divination</option>
+              <option value="enchantment" data-i18n="enchantment">Enchantment</option>
+              <option value="evocation" data-i18n="evocation">Evocation</option>
+              <option value="illusion" data-i18n="illusion">Illusion</option>
+              <option value="necromancy" data-i18n="necromancy">Necromancy</option>
+              <option value="transmutation" data-i18n="transmutation">Transmutation</option>
+            </select>
+          </div>
+          <div class="configDropDown">
+            <label class="fieldLabelAbove" data-i18n="unfavored-school-2">Unfavored School 2</label>
+            <select class="ls-Dropdown spellSchoolDropdown unfavored" name="attr_unfavored-school-2">
+              <option value="none-selected" data-i18n="none-selected">None Selected</option>
+              <option value="abjuration" data-i18n="abjuration">Abjuration</option>
+              <option value="conjuration" data-i18n="conjuration">Conjuration</option>
+              <option value="divination" data-i18n="divination">Divination</option>
+              <option value="enchantment" data-i18n="enchantment">Enchantment</option>
+              <option value="evocation" data-i18n="evocation">Evocation</option>
+              <option value="illusion" data-i18n="illusion">Illusion</option>
+              <option value="necromancy" data-i18n="necromancy">Necromancy</option>
+              <option value="transmutation" data-i18n="transmutation">Transmutation</option>
+            </select>
+          </div>
+        </div>
+        <input class="showFavored" type="hidden" name="attr_favored-school" value="none-selected"/>
+        <input class="showUnfavored" type="hidden" name="attr_unfavored-school-1" value="none-selected"/>
+        <input class="showUnfavored" type="hidden" name="attr_unfavored-school-2" value="none-selected"/>
         <fieldset class="repeating_spells">
           <div class="spellContainer">
             <div class="button"> 
@@ -2561,9 +2687,11 @@
             </div>
             <div class="slots"> 
               <!-- label(class="fieldLabelAbove", data-i18n='spell-memory') Slots-->
-              <label class="fieldLabelAbove" data-i18n="memory">Memory</label>
-              <label class="fieldLabelAbove">/</label>
-              <label class="fieldLabelAbove" data-i18n="copies">Copies</label>
+              <div class="slotLabels">
+                <label class="fieldLabelAbove" data-i18n="memory">Memory</label>
+                <label class="fieldLabelAbove slotDivider">/</label>
+                <label class="fieldLabelAbove" data-i18n="copies">Copies</label>
+              </div>
               <input class="textField spellSlots" type="text" name="attr_spell-slot" value="" placeholder="1"/><span class="slotDivider">/</span>
               <input class="textField spellSlots" type="text" name="attr_spell-slot_max" value="" placeholder="1"/>
             </div>
@@ -2583,7 +2711,7 @@
             </div>
             <div class="school"> 
               <label class="fieldLabelAbove" data-i18n="school">School</label>
-              <select class="ls-Dropdown spellSchoolDropdown" name="attr_spell-school">
+              <select class="ls-Dropdown spellSchoolDropdown " name="attr_spell-school">
                 <option value="abjuration" data-i18n="abjuration">Abjuration</option>
                 <option value="conjuration" data-i18n="conjuration">Conjuration</option>
                 <option value="divination" data-i18n="divination">Divination</option>
@@ -2600,12 +2728,30 @@
             </div>
             <div class="tier"> 
               <label class="fieldLabelAbove" data-i18n="tier">Tier</label>
-              <input class="textField spellTier" type="text" name="attr_spell-tier" value="" data-i18n-placeholder="cantrip"/>
+              <input class="hidden" type="text" name="attr_spell-tier" value="" data-i18n-placeholder="cantrip"/>
+              <select class="ls-Dropdown spellDropdown" name="attr_tier-of-spell">
+                <option value="" data-i18n="select-tier">Select Tier</option>
+                <option value="0-0" data-i18n="tier-0">Tier 0</option>
+                <option value="1-0" data-i18n="tier-1-low">Tier 1 (Low)</option>
+                <option value="1-1" data-i18n="tier-1-high">Tier 1 (High)</option>
+                <option value="2-0" data-i18n="tier-2-low">Tier 2 (Low)</option>
+                <option value="2-1" data-i18n="tier-2-high">Tier 2 (High)</option>
+                <option value="3-0" data-i18n="tier-3-low">Tier 3 (Low)</option>
+                <option value="3-1" data-i18n="tier-3-high">Tier 3 (High)</option>
+                <option value="4-0" data-i18n="tier-4-low">Tier 4 (Low)</option>
+                <option value="4-1" data-i18n="tier-4-high">Tier 4 (High)</option>
+                <option value="5-0" data-i18n="tier-5">Tier 5</option>
+              </select>
             </div>
             <div class="config"> 
               <label class="cog">
                 <input class="hiddenInput" type="checkbox" name="attr_spell_config_toggle"/><span class="configIcon">y</span>
               </label>
+            </div>
+            <input class="showFavoredUnfavored" type="hidden" name="attr_spell-school" value="abjuration"/>
+            <div class="spellCosts"> 
+              <div class="favoredMod"><span>Favored Mod</span></div>
+              <div class="unfavoredMod"> <span>Unfavored Mod</span></div>
             </div>
             <input class="hideSection" type="hidden" name="attr_spell_config_toggle" value="0"/>
             <div class="spell-config">
@@ -5622,7 +5768,7 @@ const damageFields = ["repeating_weapons_weapon-half-level", "repeating_weapons_
 const atkFields = ["repeating_weapons_weapon-base-attack-bonus", "repeating_weapons_weapon-atk-bonus", "repeating_weapons_weapon-misc-mod"];
 
 // For Spells
-const spellTierDCs = [[10,20,30], [[10,15,20],[15,20,25]], [[15,20,25],[20,25,30]], [[20,25,30],[25,30,35]], [[25,30,35],[30,35,40]], [[30,35,40],[35,40,45]], [30,35,40]];
+const spellTierDCs = [[[10,20,30],[10,20,30]], [[10,15,20],[15,20,25]], [[15,20,25],[20,25,30]], [[20,25,30],[25,30,35]], [[25,30,35],[30,35,40]], [[30,35,40],[30,35,40]]];
 
 // Size Modifiers
 const sizeModifiers = {
@@ -6092,6 +6238,7 @@ on('sheet:opened', function() {
     });
     */
 });
+
   // Better Logging Functionality
 const log = (
     title,
@@ -7270,7 +7417,24 @@ function recalculateAllWeaponAttacks() {
 
 on('change:effective_dexterity_modifier', recalculateAllWeaponAttacks);
 on('sheet:opened', recalculateAllWeaponAttacks);
-  const SPELL_CAST_HISTORY_LIMIT = 10;
+  //Set the Spell DCs based on the tier and dfficulty of the spell.
+on('change:repeating_spells:tier-of-spell', function() {
+    getAttrs(['repeating_spells_tier-of-spell'], function(values) {
+        const spellTier = values['repeating_spells_tier-of-spell'];
+
+        if (!spellTier) return;
+
+        const [tier, difficulty] = spellTier.split('-').map(Number);
+        const [dc1, dc2, dc3] = spellTierDCs[tier][difficulty];
+        const attrs = {};
+        attrs['repeating_spells_spell-dc1'] = dc1;
+        attrs['repeating_spells_spell-dc2'] = dc2;
+        attrs['repeating_spells_spell-dc3'] = dc3;
+        setAttrs(attrs, { silent: true });
+    });
+});
+
+const SPELL_CAST_HISTORY_LIMIT = 10;
 
 const SPELL_ROW_SUFFIXES = [
     'whisper_spellaltdamage',

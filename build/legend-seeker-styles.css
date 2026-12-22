@@ -2883,12 +2883,80 @@ label.buttonStyle {
   align-content: flex-start;
   justify-content: flex-start;
 }
+.ui-dialog .charactersheet .frontPage .combat .spells h2 + .config,
+.ui-dialog .charactersheet .npcView .combat .spells h2 + .config {
+  margin: -38px 0 10px 87px;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection,
+.ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection {
+  width: 100%;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: right;
+  gap: 10%;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection .configDropDown,
+.ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection .configDropDown {
+  width: 45%;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection .configDropDown .favored,
+.ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection .configDropDown .unfavored,
+.ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection .configDropDown .favored,
+.ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection .configDropDown .unfavored {
+  font-size: 1.1em;
+  font-family: var(--mainBody);
+  font-style: italic;
+  font-weight: 900;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection .configDropDown .favored,
+.ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection .configDropDown .favored {
+  color: var(--critical);
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection .configDropDown .unfavored,
+.ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection .configDropDown .unfavored {
+  color: var(--dragon-wing);
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .showFavored[value=abjuration] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=abjuration] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showFavored[value=conjuration] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=conjuration] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showFavored[value=divination] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=divination] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showFavored[value=enchantment] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=enchantment] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showFavored[value=evocation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=evocation] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showFavored[value=illusion] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=illusion] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showFavored[value=necromancy] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=necromancy] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showFavored[value=transmutation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=transmutation] + .spellCosts,
+.ui-dialog .charactersheet .frontPage .combat .spells .showUnfavored[value=abjuration] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=abjuration] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showUnfavored[value=conjuration] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=conjuration] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showUnfavored[value=divination] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=divination] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showUnfavored[value=enchantment] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=enchantment] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showUnfavored[value=evocation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=evocation] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showUnfavored[value=illusion] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=illusion] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showUnfavored[value=necromancy] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=necromancy] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .showUnfavored[value=transmutation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=transmutation] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showFavored[value=abjuration] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=abjuration] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showFavored[value=conjuration] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=conjuration] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showFavored[value=divination] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=divination] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showFavored[value=enchantment] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=enchantment] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showFavored[value=evocation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=evocation] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showFavored[value=illusion] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=illusion] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showFavored[value=necromancy] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=necromancy] + .spellCosts .favoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showFavored[value=transmutation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=transmutation] + .spellCosts,
+.ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=abjuration] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=abjuration] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=conjuration] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=conjuration] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=divination] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=divination] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=enchantment] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=enchantment] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=evocation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=evocation] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=illusion] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=illusion] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=necromancy] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=necromancy] + .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=transmutation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=transmutation] + .spellCosts .unfavoredMod {
+  display: inline-flex;
+}
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells],
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] {
   width: 100%;
   display: inline-flex;
   flex-flow: column nowrap;
   row-gap: 5px;
+  margin: 12px 0 0 0;
 }
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem,
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem {
@@ -2928,6 +2996,21 @@ label.buttonStyle {
   width: 30%;
   display: flex;
   flex-flow: row wrap;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .slots .slotLabels,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .slots .slotLabels {
+  display: inline-flex;
+  width: 100%;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .slots .slotLabels .fieldLabelAbove,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .slots .slotLabels .fieldLabelAbove {
+  width: 47%;
+  text-align: center;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .slots .slotLabels .fieldLabelAbove.slotDivider,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .slots .slotLabels .fieldLabelAbove.slotDivider {
+  width: 6%;
+  text-align: center;
 }
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .slots .spellSlots,
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .slots .spellSlots {
@@ -2998,7 +3081,7 @@ label.buttonStyle {
 }
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .copies,
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .copies {
-  width: 20%;
+  width: 22%;
 }
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .tier,
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .tier {
@@ -3008,9 +3091,28 @@ label.buttonStyle {
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .tier .spellTier {
   width: 100%;
 }
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .tier .spellDropdown,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .tier .spellDropdown {
+  border-bottom: 1px solid var(--ink);
+  padding: 0;
+  margin: 0;
+  height: 25px;
+  font-size: 1.1em;
+}
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .config,
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .config {
   left: -5%;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts {
+  width: 100%;
+  display: flex;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .favoredMod,
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .unfavoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .favoredMod,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .unfavoredMod {
+  display: none;
 }
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spell-config,
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spell-config {

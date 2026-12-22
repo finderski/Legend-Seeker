@@ -18,7 +18,7 @@ const damageFields = ["repeating_weapons_weapon-half-level", "repeating_weapons_
 const atkFields = ["repeating_weapons_weapon-base-attack-bonus", "repeating_weapons_weapon-atk-bonus", "repeating_weapons_weapon-misc-mod"];
 
 // For Spells
-const spellTierDCs = [[10,20,30], [[10,15,20],[15,20,25]], [[15,20,25],[20,25,30]], [[20,25,30],[25,30,35]], [[25,30,35],[30,35,40]], [[30,35,40],[35,40,45]], [30,35,40]];
+const spellTierDCs = [[[10,20,30],[10,20,30]], [[10,15,20],[15,20,25]], [[15,20,25],[20,25,30]], [[20,25,30],[25,30,35]], [[25,30,35],[30,35,40]], [[30,35,40],[30,35,40]]];
 
 // Size Modifiers
 const sizeModifiers = {

@@ -1,3 +1,20 @@
+//Set the Spell DCs based on the tier and dfficulty of the spell.
+on('change:repeating_spells:tier-of-spell', function() {
+    getAttrs(['repeating_spells_tier-of-spell'], function(values) {
+        const spellTier = values['repeating_spells_tier-of-spell'];
+
+        if (!spellTier) return;
+
+        const [tier, difficulty] = spellTier.split('-').map(Number);
+        const [dc1, dc2, dc3] = spellTierDCs[tier][difficulty];
+        const attrs = {};
+        attrs['repeating_spells_spell-dc1'] = dc1;
+        attrs['repeating_spells_spell-dc2'] = dc2;
+        attrs['repeating_spells_spell-dc3'] = dc3;
+        setAttrs(attrs, { silent: true });
+    });
+});
+
 const SPELL_CAST_HISTORY_LIMIT = 10;
 
 const SPELL_ROW_SUFFIXES = [

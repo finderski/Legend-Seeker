@@ -1,0 +1,8 @@
+mixin spellSchools(attrName = 'spell-school')
+    - const schools = ['abjuration', 'conjuration', 'divination', 'enchantment', 'evocation', 'illusion', 'necromancy', 'transmutation'];
+    - if (attrName !== 'spell-school') schools.unshift('none-selected');
+    - const extraClass = attrName === 'spell-school' ? '' : attrName === 'favored-school' ? 'favored' : 'unfavored';
+
+    select(class=`ls-Dropdown spellSchoolDropdown ${extraClass}`, name=`attr_${attrName}`)
+        each school in schools
+            option(value=school, data-i18n=school) #{school === 'none-selected' ? 'None Selected' : school.charAt(0).toUpperCase() + school.slice(1)}

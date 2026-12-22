@@ -16,11 +16,56 @@
             align-items: flex-start;
             align-content: flex-start;
             justify-content: flex-start;
+            h2+.config {
+                margin: -38px 0 10px 87px;
+            }
+            .spellsConfigSection {
+                width: 100%;
+                display: flex;
+                flex-flow: row wrap;
+                justify-content: right;
+                gap: 10%;
+                .configDropDown {
+                    width: 45%;
+                    .favored,
+                    .unfavored {
+                        font-size: 1.1em;
+                        font-family: var(--mainBody);
+                        font-style: italic;
+                        font-weight: 900;
+                    }
+                    .favored {
+                        color: var(--critical);
+                    }
+                    .unfavored {
+                        color: var(--dragon-wing);
+                    }
+                }
+            }
+            .showFavored[value='abjuration'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='abjuration'] + .spellCosts .favoredMod,
+            .showFavored[value='conjuration'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='conjuration'] + .spellCosts .favoredMod,
+            .showFavored[value='divination'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='divination'] + .spellCosts .favoredMod,
+            .showFavored[value='enchantment'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='enchantment'] + .spellCosts .favoredMod,
+            .showFavored[value='evocation'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='evocation'] + .spellCosts .favoredMod,
+            .showFavored[value='illusion'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='illusion'] + .spellCosts .favoredMod,
+            .showFavored[value='necromancy'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='necromancy'] + .spellCosts .favoredMod,
+            .showFavored[value='transmutation'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='transmutation'] + .spellCosts,
+            .showUnfavored[value='abjuration'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='abjuration'] + .spellCosts .unfavoredMod,
+            .showUnfavored[value='conjuration'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='conjuration'] + .spellCosts .unfavoredMod,
+            .showUnfavored[value='divination'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='divination'] + .spellCosts .unfavoredMod,
+            .showUnfavored[value='enchantment'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='enchantment'] + .spellCosts .unfavoredMod,
+            .showUnfavored[value='evocation'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='evocation'] + .spellCosts .unfavoredMod,
+            .showUnfavored[value='illusion'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='illusion'] + .spellCosts .unfavoredMod,
+            .showUnfavored[value='necromancy'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='necromancy'] + .spellCosts .unfavoredMod,
+            .showUnfavored[value='transmutation'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='transmutation'] + .spellCosts .unfavoredMod {
+                display: inline-flex;
+            }
             .repcontainer[data-groupname="repeating_spells"] {
                 width: 100%;
                 display: inline-flex;
                 flex-flow: column nowrap;
                 row-gap: 5px;
+                margin: 12px 0 0 0;
                 .repitem {
                     display: flex;
                     flex-flow: column;
@@ -53,6 +98,18 @@
                             width: 30%;
                             display: flex;
                             flex-flow: row wrap;
+                            .slotLabels {
+                                display: inline-flex;
+                                width: 100%;
+                                .fieldLabelAbove {
+                                    width: 47%;
+                                    text-align: center;
+                                }
+                                .fieldLabelAbove.slotDivider {
+                                    width: 6%;
+                                    text-align: center;
+                                }
+                            }
                             .spellSlots {
                                 width: 47%;
                                 text-align: center;
@@ -110,16 +167,31 @@
                             }
                         }
                         .copies {
-                            width: 20%;
+                            width: 22%;
                         }
                         .tier {
                             width: 31%;
                             .spellTier {
                                 width: 100%;
                             }
+                            .spellDropdown {
+                                border-bottom: 1px solid var(--ink);
+                                padding: 0;
+                                margin: 0;
+                                height: 25px;
+                                font-size: 1.1em;
+                            }
                         }
                         .config {
                             left: -5%;
+                        }
+                        .spellCosts {
+                            width:100%;
+                            display: flex;
+                            .favoredMod,
+                            .unfavoredMod {
+                                display: none;
+                            }
                         }
                         .spell-config {
                             width: 100%;

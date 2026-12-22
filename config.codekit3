@@ -1033,6 +1033,16 @@
       "oAP" : "\/build\/templates\/mixins\/_mixin_skills.html",
       "oF" : 0,
       "oS" : 1
+    },
+    "\/source\/templates\/mixins\/_mixin_spell_schools.pug" : {
+      "cB" : 0,
+      "cOD" : 1,
+      "ft" : 512,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/build\/templates\/mixins\/_mixin_spell_schools.html",
+      "oF" : 0,
+      "oS" : 1
     }
   },
   "hooks" : [
