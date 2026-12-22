@@ -218,9 +218,9 @@ const restoreAllSpellSlots = () => {
     });
 };
 
-const showNoSpellSlotsPopup = (characterName, spellName) => {
+const showSpellCastPopup = (message) => {
     startRoll(
-        `!&{template:roll} {{name=${characterName}}} {{title=${spellName}}} {{roll=[[0]]}} {{notes=?{No spell slots remain for ${spellName}.|OK}}}`,
+        `!&{template:roll} {{notes=?{${message}|OK}}}`,
         results => finishRoll(results.rollId)
     );
 };
@@ -236,8 +236,16 @@ const runSpellCast = whisper => eventInfo => {
         'condition',
         'mana-tap_bonus',
         'legendary_points',
+        'diamond_dust',
+        'towerless-wizard',
+        'favored-school',
+        'unfavored-school-1',
+        'unfavored-school-2',
         `repeating_spells_${rowId}_spell`,
         `repeating_spells_${rowId}_spell-school`,
+        `repeating_spells_${rowId}_spell-favored-mod`,
+        `repeating_spells_${rowId}_spell-unfavored-mod`,
+        `repeating_spells_${rowId}_spell-diamond-dust-cost`,
         `repeating_spells_${rowId}_spell-tier`,
         `repeating_spells_${rowId}_spell-casting-time`,
         `repeating_spells_${rowId}_spell-range`,
@@ -275,12 +283,29 @@ const runSpellCast = whisper => eventInfo => {
         const legendaryPointsTotal = parseInt(values.legendary_points, 10) || 0;
         const whisperPrefix = whisper ? '/w gm ' : '';
 
+        const dustCost = Math.max(0, Number(values[`repeating_spells_${rowId}_spell-diamond-dust-cost`]) || 0);
+        const availableDust = Math.max(0, Number(values.diamond_dust) || 0);
+        if (dustCost > availableDust) {
+            showSpellCastPopup(`Not enough diamond dust to cast this spell. You need ${dustCost} and have ${availableDust}.`);
+            return;
+        }
         if (spellSlots <= 0) {
-            showNoSpellSlotsPopup(characterName, spellName);
+            showSpellCastPopup(`No spell slots remain for ${spellName}.`);
             return;
         }
 
-        const spellSchool = values[`repeating_spells_${rowId}_spell-school`] || 'evocation';
+        const spellSchool = values[`repeating_spells_${rowId}_spell-school`] || 'abjuration';
+        const criticalThreshold = Number(values['towerless-wizard']) === 1 ? 19 : 20;
+        const castTerms = [`1d20cs>${criticalThreshold}cf1`, `${manaTapBonus}[^{mana-tap}]`];
+        if (spellSchool === values['favored-school']) {
+            const favoredMod = toInt(values[`repeating_spells_${rowId}_spell-favored-mod`]);
+            castTerms.push(`${favoredMod}[^{favored-spell-mod}]`);
+        }
+        if ([values['unfavored-school-1'], values['unfavored-school-2']].includes(spellSchool)) {
+            const unfavoredMod = -Math.abs(toInt(values[`repeating_spells_${rowId}_spell-unfavored-mod`]));
+            castTerms.push(`${unfavoredMod}[^{unfavored-spell-mod}]`);
+        }
+        castTerms.push(`${condition}[Condition]`, '@{multi-action-penalty}[^{multi-action-penalty}]', '?{Additional Modifiers|0}[Modifier]');
         const spellTier = values[`repeating_spells_${rowId}_spell-tier`] || '';
         const castingTime = values[`repeating_spells_${rowId}_spell-casting-time`] || '';
         const spellRange = values[`repeating_spells_${rowId}_spell-range`] || '';
@@ -299,10 +324,10 @@ const runSpellCast = whisper => eventInfo => {
         const legendaryPointField = legendaryPointsTotal > 0
             ? '{{legendary-point=?{Spend a Legendary Point?|No,[[0]]|Yes,[[1]]}}}'
             : '{{legendary-point=[[0]]}}';
-        const rollTemplate = `${whisperPrefix}&{template:roll} {{customd20=1}} {{spellcast=roll}} {{name=${characterName}}} {{title=${spellName}}} {{roll=[[1d20cs20cf1 + ${manaTapBonus}[^{mana-tap}] + ${condition}[Condition] + @{multi-action-penalty}[^{multi-action-penalty}] + ?{Additional Modifiers|0}[Modifier]]]}} {{critical-success=[[0]]}} {{critical-failure=[[0]]}} {{school=^{${spellSchool}}}} {{tier=${spellTier}}} {{castingtime=${castingTime}}} {{range=${spellRange}}} {{duration=${spellDuration}}} ${legendaryPointField} {{effect1=${effect1}}} {{effect2=${effect2}}} {{effect3=${effect3}}} {{special=${special}}} {{dc1=[[${dc1}]]}} {{dc2=[[${dc2}]]}} {{dc3=[[${dc3}]]}} ${spellButtons}`;
+        const rollTemplate = `${whisperPrefix}&{template:roll} {{customd20=1}} {{spellcast=roll}} {{name=${characterName}}} {{title=${spellName}}} {{roll=[[${castTerms.join(' + ')}]]}} {{critical-success=[[0]]}} {{critical-failure=[[0]]}} {{school=^{${spellSchool}}}} {{tier=${spellTier}}} {{castingtime=${castingTime}}} {{range=${spellRange}}} {{duration=${spellDuration}}} ${legendaryPointField} {{effect1=${effect1}}} {{effect2=${effect2}}} {{effect3=${effect3}}} {{special=${special}}} {{dc1=[[${dc1}]]}} {{dc2=[[${dc2}]]}} {{dc3=[[${dc3}]]}} ${spellButtons}`;
 
         startRoll(rollTemplate, results => {
-            const d20State = getPrimaryD20State(results.results.roll);
+            const d20State = getPrimaryD20State(results.results.roll, criticalThreshold);
             const naturalRoll = d20State.naturalRoll;
             const legendaryPoint = parseInt(results.results['legendary-point'] && results.results['legendary-point'].result, 10) || 0;
             const totalRoll = parseInt(results.results.roll.result, 10) || 0;
@@ -344,7 +369,7 @@ const runSpellCast = whisper => eventInfo => {
             };
             storeSpellCastState(rowId, values, castState);
 
-            if (naturalRoll === 20) {
+            if (d20State.criticalSuccess) {
                 restoreAllSpellSlots();
             } else {
                 setAttrs({
@@ -358,7 +383,17 @@ const runSpellCast = whisper => eventInfo => {
                 }, { silent: true });
             }
 
-            finishRoll(results.rollId, getD20ComputedResults(results.results.roll));
+            finishRoll(results.rollId, {
+                'critical-success': d20State.criticalSuccess,
+                'critical-failure': d20State.criticalFailure
+            });
+            if (dustCost > 0) {
+                // The balance may have changed while the player answered the roll prompts.
+                getAttrs(['diamond_dust'], current => {
+                    const balance = Number(current.diamond_dust) || 0;
+                    setAttrs({ diamond_dust: Math.max(0, balance - dustCost) });
+                });
+            }
         });
     });
 };

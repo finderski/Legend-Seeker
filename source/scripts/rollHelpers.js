@@ -52,7 +52,11 @@ const findFirstD20Result = rollParts => {
 };
 
 const getPrimaryD20State = (rollResult, criticalThreshold = 20) => {
-    const naturalRoll = findFirstD20Result(rollResult && rollResult.rolls);
+    // These rolls start with one d20. Later entries in startRoll's ordered dice array are modifiers.
+    const firstDie = Number(rollResult?.dice?.[0]);
+    const naturalRoll = Number.isInteger(firstDie) && firstDie >= 1 && firstDie <= 20
+        ? firstDie
+        : findFirstD20Result(rollResult && rollResult.rolls);
     const validNaturalRoll = naturalRoll === null ? 0 : naturalRoll;
 
     return {

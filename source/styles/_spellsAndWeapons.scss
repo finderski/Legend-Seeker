@@ -27,6 +27,31 @@
                 gap: 10%;
                 .configDropDown {
                     width: 45%;
+                    .towerlessWizard {
+                        width: 0;
+                        height: 0;
+                        opacity: 0;
+                    }
+                    .labelAsSetting {
+                        font-size: 1.1em;
+                        font-family: var(--mainBody);
+                        font-weight: 900;
+                        text-transform: unset;
+                        position: relative;
+                        top: 18px;
+                        .towerlessWizardIndicator {
+                            color: var(--ink);
+                            opacity: 0.5;
+                            &:hover {
+                                cursor:pointer;
+                                opacity: 0.75;
+                            }
+                        }
+                        .towerlessWizard:checked ~ .towerlessWizardIndicator {
+                            opacity: 1;
+                            font-style: italic;
+                        }
+                    }
                     .favored,
                     .unfavored {
                         font-size: 1.1em;

@@ -2901,6 +2901,36 @@ label.buttonStyle {
 .ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection .configDropDown {
   width: 45%;
 }
+.ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection .configDropDown .towerlessWizard,
+.ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection .configDropDown .towerlessWizard {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection .configDropDown .labelAsSetting,
+.ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection .configDropDown .labelAsSetting {
+  font-size: 1.1em;
+  font-family: var(--mainBody);
+  font-weight: 900;
+  text-transform: unset;
+  position: relative;
+  top: 18px;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection .configDropDown .labelAsSetting .towerlessWizardIndicator,
+.ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection .configDropDown .labelAsSetting .towerlessWizardIndicator {
+  color: var(--ink);
+  opacity: 0.5;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection .configDropDown .labelAsSetting .towerlessWizardIndicator:hover,
+.ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection .configDropDown .labelAsSetting .towerlessWizardIndicator:hover {
+  cursor: pointer;
+  opacity: 0.75;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection .configDropDown .labelAsSetting .towerlessWizard:checked ~ .towerlessWizardIndicator,
+.ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection .configDropDown .labelAsSetting .towerlessWizard:checked ~ .towerlessWizardIndicator {
+  opacity: 1;
+  font-style: italic;
+}
 .ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection .configDropDown .favored,
 .ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection .configDropDown .unfavored,
 .ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection .configDropDown .favored,

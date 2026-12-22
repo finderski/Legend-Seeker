@@ -6,6 +6,10 @@ h2.headerLabel(data-i18n='spells') Spells
         span.configIcon y
 input(class='hideSection', type='hidden', name='attr_spells_config_toggle', value='0')
 .spellsConfigSection
+    .configDropDown 
+        label(class='labelAsSetting')
+            input(class="towerlessWizard", type='checkbox', name='attr_towerless-wizard', value='1')
+            span(class="towerlessWizardIndicator", data-i18n='towerless-wizard')
     .configDropDown
         label(class="fieldLabelAbove", data-i18n='favored-school') Favored School
         +spellSchools('favored-school')
