@@ -334,5 +334,9 @@
   "favored-school": "Favored School",
   "unfavored-school-1": "Unfavored School 1",
   "unfavored-school-2": "Unfavored School 2",
-  "none-selected": "None Selected"
+  "none-selected": "None Selected",
+  "favored-spell-mod": "Favored Spell Mod",
+  "unfavored-spell-mod": "Unfavored Spell Mod",
+  "diamond-dust-cost": "Diamond Dust Cost",
+  "diamond-dust": "Diamond Dust"
 }

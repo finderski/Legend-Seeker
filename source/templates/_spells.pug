@@ -83,9 +83,14 @@ fieldset(class='repeating_spells')
         input(class='showFavoredUnfavored', type='hidden', name='attr_spell-school', value='abjuration')
         .spellCosts 
             .favoredMod
-                span Favored Mod
+                label(class="fieldLabelAbove", data-i18n='favored-spell-mod') Favored Spell Mod
+                input(class='textField spellFavoredMod', type='number', name='attr_spell-favored-mod', value='0')
             .unfavoredMod 
-                span Unfavored Mod
+                label(class="fieldLabelAbove", data-i18n='unfavored-spell-mod') Unfavored Spell Mod
+                input(class='textField spellUnfavoredMod', type='number', name='attr_spell-unfavored-mod', value='0')
+            .diamondDustCost 
+                label(class="fieldLabelAbove", data-i18n='diamond-dust-cost') Diamond Dust Cost
+                input(class='textField spellDiamondDustCost', type='number', name='attr_spell-diamond-dust-cost', value='0')
         input(class='hideSection', type='hidden', name='attr_spell_config_toggle', value='0')
         .spell-config
             .castingTime 

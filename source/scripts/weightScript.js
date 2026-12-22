@@ -233,12 +233,13 @@ function calculateItemWeight(callback) {
 on('change:repeating_equipment:item_quantity change:repeating_equipment:item_weight change:repeating_equipment:item_carried remove:repeating_equipment', calculateItemWeight);
 
 function calculateCoinWeight(callback) {
-    getAttrs(['copper', 'silver', 'gold', 'platinum'], function (values) {
+    getAttrs(['copper', 'silver', 'gold', 'platinum', 'diamond_dust'], function (values) {
         const copper = parseFloat(values['copper']) || 0;
         const silver = parseFloat(values['silver']) || 0;
         const gold = parseFloat(values['gold']) || 0;
         const platinum = parseFloat(values['platinum']) || 0;
-        const totalCoins = copper + silver + gold + platinum;
+        const diamondDust = parseFloat(values['diamond_dust']) * 0.1 || 0;
+        const totalCoins = copper + silver + gold + platinum + diamondDust;
         const totalCoinWeight = Math.floor(totalCoins / 25) / 2; // Assuming 50 coins weigh 1 lb, and we want to round down to the nearest half pound
 
         setAttrs({ total_coin_weight: totalCoinWeight }, {}, function () {
@@ -247,7 +248,7 @@ function calculateCoinWeight(callback) {
     });
 }
 
-on('change:copper change:silver change:gold change:platinum', calculateCoinWeight);
+on('change:copper change:silver change:gold change:platinum change:diamond_dust', calculateCoinWeight);
 
 // Equipment includes carried inventory and coin weight.
 on('change:total_item_weight change:total_coin_weight', function () {

@@ -2269,10 +2269,12 @@ label.buttonStyle {
 }
 .ui-dialog .charactersheet .backPage .topContainer .equipment .currency {
   display: flex;
-  flex-flow: row nowrap;
+  flex-flow: column wrap;
   column-gap: 5px;
   width: 100%;
   margin: 0 0 15px 0;
+  justify-content: space-evenly;
+  height: 100px;
 }
 .ui-dialog .charactersheet .backPage .topContainer .equipment .headerRow,
 .ui-dialog .charactersheet .backPage .topContainer .equipment .equipmentList {
@@ -2923,7 +2925,7 @@ label.buttonStyle {
 .ui-dialog .charactersheet .frontPage .combat .spells .showFavored[value=evocation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=evocation] + .spellCosts .favoredMod,
 .ui-dialog .charactersheet .frontPage .combat .spells .showFavored[value=illusion] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=illusion] + .spellCosts .favoredMod,
 .ui-dialog .charactersheet .frontPage .combat .spells .showFavored[value=necromancy] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=necromancy] + .spellCosts .favoredMod,
-.ui-dialog .charactersheet .frontPage .combat .spells .showFavored[value=transmutation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=transmutation] + .spellCosts,
+.ui-dialog .charactersheet .frontPage .combat .spells .showFavored[value=transmutation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=transmutation] + .spellCosts .favoredMod,
 .ui-dialog .charactersheet .frontPage .combat .spells .showUnfavored[value=abjuration] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=abjuration] + .spellCosts .unfavoredMod,
 .ui-dialog .charactersheet .frontPage .combat .spells .showUnfavored[value=conjuration] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=conjuration] + .spellCosts .unfavoredMod,
 .ui-dialog .charactersheet .frontPage .combat .spells .showUnfavored[value=divination] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=divination] + .spellCosts .unfavoredMod,
@@ -2939,7 +2941,7 @@ label.buttonStyle {
 .ui-dialog .charactersheet .npcView .combat .spells .showFavored[value=evocation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=evocation] + .spellCosts .favoredMod,
 .ui-dialog .charactersheet .npcView .combat .spells .showFavored[value=illusion] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=illusion] + .spellCosts .favoredMod,
 .ui-dialog .charactersheet .npcView .combat .spells .showFavored[value=necromancy] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=necromancy] + .spellCosts .favoredMod,
-.ui-dialog .charactersheet .npcView .combat .spells .showFavored[value=transmutation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=transmutation] + .spellCosts,
+.ui-dialog .charactersheet .npcView .combat .spells .showFavored[value=transmutation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=transmutation] + .spellCosts .favoredMod,
 .ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=abjuration] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=abjuration] + .spellCosts .unfavoredMod,
 .ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=conjuration] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=conjuration] + .spellCosts .unfavoredMod,
 .ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=divination] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=divination] + .spellCosts .unfavoredMod,
@@ -2948,7 +2950,7 @@ label.buttonStyle {
 .ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=illusion] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=illusion] + .spellCosts .unfavoredMod,
 .ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=necromancy] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=necromancy] + .spellCosts .unfavoredMod,
 .ui-dialog .charactersheet .npcView .combat .spells .showUnfavored[value=transmutation] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value=transmutation] + .spellCosts .unfavoredMod {
-  display: inline-flex;
+  display: block;
 }
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells],
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] {
@@ -3107,12 +3109,25 @@ label.buttonStyle {
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts {
   width: 100%;
   display: flex;
+  flex-flow: row nowrap;
+  column-gap: 27%;
+  justify-content: space-evenly;
+  margin: -10px 0 0 0;
 }
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .favoredMod,
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .unfavoredMod,
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .favoredMod,
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .unfavoredMod {
   display: none;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .favoredMod > .textField,
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .unfavoredMod > .textField,
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .diamondDustCost > .textField,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .favoredMod > .textField,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .unfavoredMod > .textField,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spellCosts .diamondDustCost > .textField {
+  width: 100%;
+  font-size: 1.2em;
 }
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spell-config,
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spell-config {

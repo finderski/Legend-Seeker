@@ -13,10 +13,12 @@
             row-gap: 5px;
             .currency {
                 display: flex;
-                flex-flow: row nowrap;
+                flex-flow: column wrap;
                 column-gap: 5px;
                 width: 100%;
                 margin: 0 0 15px 0;
+                justify-content: space-evenly;
+                height: 100px;
             }
             .headerRow,
             .equipmentList {

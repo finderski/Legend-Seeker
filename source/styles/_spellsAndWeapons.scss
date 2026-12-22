@@ -49,7 +49,7 @@
             .showFavored[value='evocation'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='evocation'] + .spellCosts .favoredMod,
             .showFavored[value='illusion'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='illusion'] + .spellCosts .favoredMod,
             .showFavored[value='necromancy'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='necromancy'] + .spellCosts .favoredMod,
-            .showFavored[value='transmutation'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='transmutation'] + .spellCosts,
+            .showFavored[value='transmutation'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='transmutation'] + .spellCosts .favoredMod,
             .showUnfavored[value='abjuration'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='abjuration'] + .spellCosts .unfavoredMod,
             .showUnfavored[value='conjuration'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='conjuration'] + .spellCosts .unfavoredMod,
             .showUnfavored[value='divination'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='divination'] + .spellCosts .unfavoredMod,
@@ -58,7 +58,7 @@
             .showUnfavored[value='illusion'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='illusion'] + .spellCosts .unfavoredMod,
             .showUnfavored[value='necromancy'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='necromancy'] + .spellCosts .unfavoredMod,
             .showUnfavored[value='transmutation'] ~ .repcontainer .repitem .spellContainer .showFavoredUnfavored[value='transmutation'] + .spellCosts .unfavoredMod {
-                display: inline-flex;
+                display: block;
             }
             .repcontainer[data-groupname="repeating_spells"] {
                 width: 100%;
@@ -188,9 +188,19 @@
                         .spellCosts {
                             width:100%;
                             display: flex;
+                            flex-flow: row nowrap;
+                            column-gap: 27%;
+                            justify-content: space-evenly;
+                            margin: -10px 0 0 0;
                             .favoredMod,
                             .unfavoredMod {
                                 display: none;
+                            }
+                            .favoredMod > .textField,
+                            .unfavoredMod > .textField,
+                            .diamondDustCost > .textField {
+                                width: 100%;
+                                font-size: 1.2em;
                             }
                         }
                         .spell-config {

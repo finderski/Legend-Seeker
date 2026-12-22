@@ -877,8 +877,18 @@
             </div>
             <input class="showFavoredUnfavored" type="hidden" name="attr_spell-school" value="abjuration"/>
             <div class="spellCosts"> 
-              <div class="favoredMod"><span>Favored Mod</span></div>
-              <div class="unfavoredMod"> <span>Unfavored Mod</span></div>
+              <div class="favoredMod">
+                <label class="fieldLabelAbove" data-i18n="favored-spell-mod">Favored Spell Mod</label>
+                <input class="textField spellFavoredMod" type="number" name="attr_spell-favored-mod" value="0"/>
+              </div>
+              <div class="unfavoredMod"> 
+                <label class="fieldLabelAbove" data-i18n="unfavored-spell-mod">Unfavored Spell Mod</label>
+                <input class="textField spellUnfavoredMod" type="number" name="attr_spell-unfavored-mod" value="0"/>
+              </div>
+              <div class="diamondDustCost"> 
+                <label class="fieldLabelAbove" data-i18n="diamond-dust-cost">Diamond Dust Cost</label>
+                <input class="textField spellDiamondDustCost" type="number" name="attr_spell-diamond-dust-cost" value="0"/>
+              </div>
             </div>
             <input class="hideSection" type="hidden" name="attr_spell_config_toggle" value="0"/>
             <div class="spell-config">
@@ -2750,8 +2760,18 @@
             </div>
             <input class="showFavoredUnfavored" type="hidden" name="attr_spell-school" value="abjuration"/>
             <div class="spellCosts"> 
-              <div class="favoredMod"><span>Favored Mod</span></div>
-              <div class="unfavoredMod"> <span>Unfavored Mod</span></div>
+              <div class="favoredMod">
+                <label class="fieldLabelAbove" data-i18n="favored-spell-mod">Favored Spell Mod</label>
+                <input class="textField spellFavoredMod" type="number" name="attr_spell-favored-mod" value="0"/>
+              </div>
+              <div class="unfavoredMod"> 
+                <label class="fieldLabelAbove" data-i18n="unfavored-spell-mod">Unfavored Spell Mod</label>
+                <input class="textField spellUnfavoredMod" type="number" name="attr_spell-unfavored-mod" value="0"/>
+              </div>
+              <div class="diamondDustCost"> 
+                <label class="fieldLabelAbove" data-i18n="diamond-dust-cost">Diamond Dust Cost</label>
+                <input class="textField spellDiamondDustCost" type="number" name="attr_spell-diamond-dust-cost" value="0"/>
+              </div>
             </div>
             <input class="hideSection" type="hidden" name="attr_spell_config_toggle" value="0"/>
             <div class="spell-config">
@@ -3042,6 +3062,10 @@
           <div class="platinum">
             <label class="fieldLabelAbove" data-i18n="platinum">Platinum</label>
             <input class="textField" type="number" name="attr_platinum" value="0"/>
+          </div>
+          <div class="diamond"> 
+            <label class="fieldLabelAbove" data-i18n="diamond-dust">Diamond Dust</label>
+            <input class="textField" type="number" name="attr_diamond_dust" value="0"/>
           </div>
           <input class="hidden" type="number" name="attr_total_coin_weight" value="0"/>
         </div>
@@ -6996,12 +7020,13 @@ function calculateItemWeight(callback) {
 on('change:repeating_equipment:item_quantity change:repeating_equipment:item_weight change:repeating_equipment:item_carried remove:repeating_equipment', calculateItemWeight);
 
 function calculateCoinWeight(callback) {
-    getAttrs(['copper', 'silver', 'gold', 'platinum'], function (values) {
+    getAttrs(['copper', 'silver', 'gold', 'platinum', 'diamond_dust'], function (values) {
         const copper = parseFloat(values['copper']) || 0;
         const silver = parseFloat(values['silver']) || 0;
         const gold = parseFloat(values['gold']) || 0;
         const platinum = parseFloat(values['platinum']) || 0;
-        const totalCoins = copper + silver + gold + platinum;
+        const diamondDust = parseFloat(values['diamond_dust']) * 0.1 || 0;
+        const totalCoins = copper + silver + gold + platinum + diamondDust;
         const totalCoinWeight = Math.floor(totalCoins / 25) / 2; // Assuming 50 coins weigh 1 lb, and we want to round down to the nearest half pound
 
         setAttrs({ total_coin_weight: totalCoinWeight }, {}, function () {
@@ -7010,7 +7035,7 @@ function calculateCoinWeight(callback) {
     });
 }
 
-on('change:copper change:silver change:gold change:platinum', calculateCoinWeight);
+on('change:copper change:silver change:gold change:platinum change:diamond_dust', calculateCoinWeight);
 
 // Equipment includes carried inventory and coin weight.
 on('change:total_item_weight change:total_coin_weight', function () {
