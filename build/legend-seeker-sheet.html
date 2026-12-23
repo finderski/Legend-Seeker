@@ -795,9 +795,15 @@
         <div class="spellTotals"> 
           <div class="spellsKnown"> 
             <!-- Total number of copies of spells known, excluding innate spells — also show total number of distinct spells-->
+            <label class="fieldLabel" data-i18n="total-spells-known">Total Spells Known</label>
+            <p class="totalSpellsParagraph"><span class="totalSpells" name="attr_total_known_copies"></span><span class="totalSpells" data-i18n="known-copies"></span></p>
+            <p class="totalSpellsSubtext"><span class="totalSpells" name="attr_total_known_distinct"></span><span class="totalSpells" data-i18n="distinct-spells"> </span></p>
           </div>
           <div class="totalSpells">
             <!-- Show the total number of spells in memory (this should be the sum of the current slots)-->
+            <label class="fieldLabel" data-i18n="total-spells-in-memory">Total Spells in Memory</label>
+            <p class="totalSpellsParagraph"><span class="totalSpells" name="attr_total-spells-in-memory"></span><span class="totalSpells" data-i18n="in-memory"></span></p>
+            <p class="totalSpellsSubtext" data-i18n="committed-spell-copies">committed spell copies</p>
           </div>
         </div>
         <input class="showFavored" type="hidden" name="attr_favored-school" value="none-selected"/>
@@ -826,12 +832,13 @@
               <input class="textField spellName" type="text" name="attr_spell" value="" data-i18n-placeholder="spell-name"/>
             </div>
             <div class="slots"> 
-              <!-- label(class="fieldLabelAbove", data-i18n='spell-memory') Slots-->
-              <div class="slotLabels">
-                <label class="fieldLabelAbove" data-i18n="memory">Memory</label>
-                <label class="fieldLabelAbove slotDivider">/</label>
-                <label class="fieldLabelAbove" data-i18n="copies">Copies</label>
-              </div>
+              <label class="fieldLabelAbove" data-i18n="spell-memory">Slots</label>
+              <!--
+              .slotLabels
+                  label(class="fieldLabelAbove", data-i18n='memory') Memory
+                  label(class='fieldLabelAbove slotDivider') /
+                  label(class="fieldLabelAbove", data-i18n='copies') Copies
+              -->
               <input class="textField spellSlots" type="text" name="attr_spell-slot" value="" placeholder="1"/><span class="slotDivider">/</span>
               <input class="textField spellSlots" type="text" name="attr_spell-slot_max" value="" placeholder="1"/>
             </div>
@@ -941,7 +948,8 @@
                     <h3 class="headerLabel" data-i18n="special-damage-abbr">Special Dmg</h3>
                   </div>
                 </div>
-                <div class="row"> 
+                <input class="complexSpell" type="hidden" name="attr_spell-complex" value="0"/>
+                <div class="row dc1"> 
                   <div class="dcColumn"> 
                     <input class="textField spellDC1" type="text" name="attr_spell-dc1" value="10"/>
                   </div>
@@ -963,7 +971,7 @@
                     <textarea class="spellArea spellEffect" name="attr_spell-effect" data-i18n-placeholder="effect"></textarea>
                   </div>
                 </div>
-                <div class="row"> 
+                <div class="row dc2"> 
                   <div class="dcColumn"> 
                     <input class="textField spellDC2" type="text" name="attr_spell-dc2" value="15"/>
                   </div>
@@ -985,7 +993,7 @@
                     <textarea class="spellArea spellEffect" name="attr_spell-effect2" data-i18n-placeholder="effect"></textarea>
                   </div>
                 </div>
-                <div class="row"> 
+                <div class="row dc3"> 
                   <div class="dcColumn"> 
                     <input class="textField spellDC3" type="text" name="attr_spell-dc3" value="20"/>
                   </div>
@@ -2691,9 +2699,15 @@
         <div class="spellTotals"> 
           <div class="spellsKnown"> 
             <!-- Total number of copies of spells known, excluding innate spells — also show total number of distinct spells-->
+            <label class="fieldLabel" data-i18n="total-spells-known">Total Spells Known</label>
+            <p class="totalSpellsParagraph"><span class="totalSpells" name="attr_total_known_copies"></span><span class="totalSpells" data-i18n="known-copies"></span></p>
+            <p class="totalSpellsSubtext"><span class="totalSpells" name="attr_total_known_distinct"></span><span class="totalSpells" data-i18n="distinct-spells"> </span></p>
           </div>
           <div class="totalSpells">
             <!-- Show the total number of spells in memory (this should be the sum of the current slots)-->
+            <label class="fieldLabel" data-i18n="total-spells-in-memory">Total Spells in Memory</label>
+            <p class="totalSpellsParagraph"><span class="totalSpells" name="attr_total-spells-in-memory"></span><span class="totalSpells" data-i18n="in-memory"></span></p>
+            <p class="totalSpellsSubtext" data-i18n="committed-spell-copies">committed spell copies</p>
           </div>
         </div>
         <input class="showFavored" type="hidden" name="attr_favored-school" value="none-selected"/>
@@ -2722,12 +2736,13 @@
               <input class="textField spellName" type="text" name="attr_spell" value="" data-i18n-placeholder="spell-name"/>
             </div>
             <div class="slots"> 
-              <!-- label(class="fieldLabelAbove", data-i18n='spell-memory') Slots-->
-              <div class="slotLabels">
-                <label class="fieldLabelAbove" data-i18n="memory">Memory</label>
-                <label class="fieldLabelAbove slotDivider">/</label>
-                <label class="fieldLabelAbove" data-i18n="copies">Copies</label>
-              </div>
+              <label class="fieldLabelAbove" data-i18n="spell-memory">Slots</label>
+              <!--
+              .slotLabels
+                  label(class="fieldLabelAbove", data-i18n='memory') Memory
+                  label(class='fieldLabelAbove slotDivider') /
+                  label(class="fieldLabelAbove", data-i18n='copies') Copies
+              -->
               <input class="textField spellSlots" type="text" name="attr_spell-slot" value="" placeholder="1"/><span class="slotDivider">/</span>
               <input class="textField spellSlots" type="text" name="attr_spell-slot_max" value="" placeholder="1"/>
             </div>
@@ -2837,7 +2852,8 @@
                     <h3 class="headerLabel" data-i18n="special-damage-abbr">Special Dmg</h3>
                   </div>
                 </div>
-                <div class="row"> 
+                <input class="complexSpell" type="hidden" name="attr_spell-complex" value="0"/>
+                <div class="row dc1"> 
                   <div class="dcColumn"> 
                     <input class="textField spellDC1" type="text" name="attr_spell-dc1" value="10"/>
                   </div>
@@ -2859,7 +2875,7 @@
                     <textarea class="spellArea spellEffect" name="attr_spell-effect" data-i18n-placeholder="effect"></textarea>
                   </div>
                 </div>
-                <div class="row"> 
+                <div class="row dc2"> 
                   <div class="dcColumn"> 
                     <input class="textField spellDC2" type="text" name="attr_spell-dc2" value="15"/>
                   </div>
@@ -2881,7 +2897,7 @@
                     <textarea class="spellArea spellEffect" name="attr_spell-effect2" data-i18n-placeholder="effect"></textarea>
                   </div>
                 </div>
-                <div class="row"> 
+                <div class="row dc3"> 
                   <div class="dcColumn"> 
                     <input class="textField spellDC3" type="text" name="attr_spell-dc3" value="20"/>
                   </div>
@@ -5590,15 +5606,9 @@
             <div class="sheet-right-column" data-i18n-vars="{{range}}" data-i18n="range-rt"></div>
             <div class="sheet-left-column-full" data-i18n-vars="{{duration}}" data-i18n="duration-rt"></div>
             {{#customd20}}
-            {{#^rollTotal() computed::critical-failure 1}}
-            {{#rollLess() roll dc2}}
-            {{#^rollLess() roll dc1}}<div class="sheet-left-column-full" data-i18n-vars="{{dc1}}|{{effect1}}|{{special}}" data-i18n="dc-effect1-rt"></div>{{/^rollLess() roll dc1}}
-            {{/rollLess() roll dc2}}
-            {{#rollLess() roll dc3}}
-            {{#^rollLess() roll dc2}}<div class="sheet-left-column-full" data-i18n-vars="{{dc2}}|{{effect2}}|{{special}}" data-i18n="dc-effect2-rt"></div>{{/^rollLess() roll dc2}}
-            {{/rollLess() roll dc3}}
-            {{#^rollLess() roll dc3}}<div class="sheet-left-column-full" data-i18n-vars="{{dc3}}|{{effect3}}|{{special}}" data-i18n="dc-effect3-rt"></div>{{/^rollLess() roll dc3}}
-            {{/^rollTotal() computed::critical-failure 1}}
+            {{#rollTotal() computed::resolved-tier 1}}<div class="sheet-left-column-full" data-i18n-vars="{{dc1}}|{{effect1}}|{{special}}" data-i18n="dc-effect1-rt"></div>{{/rollTotal() computed::resolved-tier 1}}
+            {{#rollTotal() computed::resolved-tier 2}}<div class="sheet-left-column-full" data-i18n-vars="{{dc2}}|{{effect2}}|{{special}}" data-i18n="dc-effect2-rt"></div>{{/rollTotal() computed::resolved-tier 2}}
+            {{#rollTotal() computed::resolved-tier 3}}<div class="sheet-left-column-full" data-i18n-vars="{{dc3}}|{{effect3}}|{{special}}" data-i18n="dc-effect3-rt"></div>{{/rollTotal() computed::resolved-tier 3}}
             {{/customd20}}
             {{^customd20}}
             {{#^rollWasFumble() roll}}
@@ -5655,31 +5665,31 @@
             {{#roll}}
             {{#spellcast}}
             {{#customd20}}
-            {{#rollTotal() computed::critical-success 1}}
+            {{#rollTotal() computed::cast-critical-success 1}}
                 <div class="sheet-one-column sheet-crit sheet-result" data-i18n="critical-success">Critical Success!</div>
-            {{/rollTotal() computed::critical-success 1}}
+            {{/rollTotal() computed::cast-critical-success 1}}
             {{#rollTotal() computed::critical-failure 1}}
                 <div class="sheet-one-column sheet-fumble sheet-result" data-i18n="critical-failure">Critical Failure!</div>
             {{/rollTotal() computed::critical-failure 1}}
             {{#^rollTotal() computed::critical-failure 1}}
-            {{#rollLess() roll dc1}}
+            {{#rollTotal() computed::resolved-tier 0}}
                 {{#buttons}}
                 {{#dc1altdamagebutton}}<div class="sheet-one-column sheet-button">{{dc1altdamagebutton}}</div>{{/dc1altdamagebutton}}
                 {{#dc2altdamagebutton}}<div class="sheet-one-column sheet-button">{{dc2altdamagebutton}}</div>{{/dc2altdamagebutton}}
                 {{#dc3altdamagebutton}}<div class="sheet-one-column sheet-button">{{dc3altdamagebutton}}</div>{{/dc3altdamagebutton}}
                 {{/buttons}}
                 <div class="sheet-one-column sheet-result" data-i18n="failure">Failure</div>
-            {{/rollLess() roll dc1}}
-            {{#^rollLess() roll dc1}}
+            {{/rollTotal() computed::resolved-tier 0}}
+            {{#rollGreater() computed::resolved-tier 0}}
                 {{#^rollTotal() computed::critical-success 1}}
                 <div class="sheet-one-column sheet-result" data-i18n="success">Success</div>
                 {{/^rollTotal() computed::critical-success 1}}
                 {{#buttons}}
-                {{#rollLess() roll dc2}}{{#^rollLess() roll dc1}}{{#dc1damagebutton}}<div class="sheet-one-column sheet-button">{{dc1damagebutton}}</div>{{/dc1damagebutton}}{{/^rollLess() roll dc1}}{{/rollLess() roll dc2}}
-                {{#rollLess() roll dc3}}{{#^rollLess() roll dc2}}{{#dc2damagebutton}}<div class="sheet-one-column sheet-button">{{dc2damagebutton}}</div>{{/dc2damagebutton}}{{/^rollLess() roll dc2}}{{/rollLess() roll dc3}}
-                {{#^rollLess() roll dc3}}{{#dc3damagebutton}}<div class="sheet-one-column sheet-button">{{dc3damagebutton}}</div>{{/dc3damagebutton}}{{/^rollLess() roll dc3}}
+                {{#rollTotal() computed::resolved-tier 1}}{{#dc1damagebutton}}<div class="sheet-one-column sheet-button">{{dc1damagebutton}}</div>{{/dc1damagebutton}}{{/rollTotal() computed::resolved-tier 1}}
+                {{#rollTotal() computed::resolved-tier 2}}{{#dc2damagebutton}}<div class="sheet-one-column sheet-button">{{dc2damagebutton}}</div>{{/dc2damagebutton}}{{/rollTotal() computed::resolved-tier 2}}
+                {{#rollTotal() computed::resolved-tier 3}}{{#dc3damagebutton}}<div class="sheet-one-column sheet-button">{{dc3damagebutton}}</div>{{/dc3damagebutton}}{{/rollTotal() computed::resolved-tier 3}}
                 {{/buttons}}
-            {{/^rollLess() roll dc1}}
+            {{/rollGreater() computed::resolved-tier 0}}
             {{/^rollTotal() computed::critical-failure 1}}
             {{/customd20}}
             {{^customd20}}
@@ -7602,8 +7612,8 @@ const replaceFailureDamageFormula = (baseDamage, specialDamage) => {
     return baseExpression.replace(replaceableTerm, `(${specialExpression})`);
 };
 
-const getSpellTierData = (values, rowId) =>
-    ['dc1', 'dc2', 'dc3']
+const getSpellTierData = (values, rowId, dcKeys) =>
+    dcKeys
         .map(dcKey => ({
             key: dcKey,
             dc: parseInt(values[`repeating_spells_${rowId}_spell-${dcKey}`], 10) || 0,
@@ -7631,9 +7641,9 @@ const buildSpellDamageButtons = (rowId, castState, whisper = false) => {
     return buttonParts.join(' ');
 };
 
-const buildSpellDcButtonFields = (rowId, values, whisper = false, failureDcKey = 'dc1') => {
+const buildSpellDcButtonFields = (rowId, values, dcKeys, whisper, failureDcKey) => {
     const buttonFields = [];
-    ['dc1', 'dc2', 'dc3'].forEach(dcKey => {
+    dcKeys.forEach(dcKey => {
         const castState = {
             damage: isValidInlineRollExpression(values[`repeating_spells_${rowId}_${dcKey}-damage`]) ? values[`repeating_spells_${rowId}_${dcKey}-damage`].trim() : '',
             altDamage: dcKey === failureDcKey && isValidInlineRollExpression(values[`repeating_spells_${rowId}_${dcKey}-alt-damage`])
@@ -7678,16 +7688,20 @@ const storeSpellCastState = (rowId, values, state) => {
     setAttrs(setattrs, { silent: true });
 };
 
-const restoreAllSpellSlots = () => {
+const refreshSpellSlotsOnCritical = () => {
     getSectionIDs('repeating_spells', ids => {
-        const maxFields = ids.map(id => `repeating_spells_${id}_spell-slot_max`);
-        getAttrs(maxFields, values => {
+        const rows = ids.map(id => `repeating_spells_${id}`);
+        const fields = rows.flatMap(row => [`${row}_spell-manual-reset`, `${row}_spell-slot_max`]);
+        getAttrs(fields, values => {
             const setattrs = {};
-            ids.forEach(id => {
-                const maxField = `repeating_spells_${id}_spell-slot_max`;
-                setattrs[`repeating_spells_${id}_spell-slot`] = values[maxField] || 0;
+            rows.forEach(row => {
+                if (Number(values[`${row}_spell-manual-reset`]) !== 1) {
+                    setattrs[`${row}_spell-slot`] = values[`${row}_spell-slot_max`] || 0;
+                }
             });
-            setAttrs(setattrs, { silent: true });
+            if (Object.keys(setattrs).length) {
+                setAttrs(setattrs, { silent: true });
+            }
         });
     });
 };
@@ -7716,6 +7730,7 @@ const runSpellCast = whisper => eventInfo => {
         'unfavored-school-1',
         'unfavored-school-2',
         `repeating_spells_${rowId}_spell`,
+        `repeating_spells_${rowId}_spell-complex`,
         `repeating_spells_${rowId}_spell-school`,
         `repeating_spells_${rowId}_spell-favored-mod`,
         `repeating_spells_${rowId}_spell-unfavored-mod`,
@@ -7791,14 +7806,16 @@ const runSpellCast = whisper => eventInfo => {
         const dc1 = parseInt(values[`repeating_spells_${rowId}_spell-dc1`], 10) || 0;
         const dc2 = parseInt(values[`repeating_spells_${rowId}_spell-dc2`], 10) || 0;
         const dc3 = parseInt(values[`repeating_spells_${rowId}_spell-dc3`], 10) || 0;
-        const spellTiers = getSpellTierData(values, rowId);
-        const failureTier = spellTiers[0] || { key: 'dc1', dc: 0, altDamage: '', specialDamage: '' };
+        const isComplex = Number(values[`repeating_spells_${rowId}_spell-complex`]) === 1;
+        const dcKeys = isComplex ? ['dc2'] : ['dc1', 'dc2', 'dc3'];
+        const spellTiers = getSpellTierData(values, rowId, dcKeys);
+        const failureTier = spellTiers[0] || { key: dcKeys[0], dc: 0, altDamage: '', specialDamage: '' };
 
-        const spellButtons = buildSpellDcButtonFields(rowId, values, whisper, failureTier.key);
+        const spellButtons = buildSpellDcButtonFields(rowId, values, dcKeys, whisper, failureTier.key);
         const legendaryPointField = legendaryPointsTotal > 0
             ? '{{legendary-point=?{Spend a Legendary Point?|No,[[0]]|Yes,[[1]]}}}'
             : '{{legendary-point=[[0]]}}';
-        const rollTemplate = `${whisperPrefix}&{template:roll} {{customd20=1}} {{spellcast=roll}} {{name=${characterName}}} {{title=${spellName}}} {{roll=[[${castTerms.join(' + ')}]]}} {{critical-success=[[0]]}} {{critical-failure=[[0]]}} {{school=^{${spellSchool}}}} {{tier=${spellTier}}} {{castingtime=${castingTime}}} {{range=${spellRange}}} {{duration=${spellDuration}}} ${legendaryPointField} {{effect1=${effect1}}} {{effect2=${effect2}}} {{effect3=${effect3}}} {{special=${special}}} {{dc1=[[${dc1}]]}} {{dc2=[[${dc2}]]}} {{dc3=[[${dc3}]]}} ${spellButtons}`;
+        const rollTemplate = `${whisperPrefix}&{template:roll} {{customd20=1}} {{spellcast=roll}} {{name=${characterName}}} {{title=${spellName}}} {{roll=[[${castTerms.join(' + ')}]]}} {{critical-success=[[0]]}} {{critical-failure=[[0]]}} {{cast-critical-success=[[0]]}} {{resolved-tier=[[0]]}} {{school=^{${spellSchool}}}} {{tier=${spellTier}}} {{castingtime=${castingTime}}} {{range=${spellRange}}} {{duration=${spellDuration}}} ${legendaryPointField} {{effect1=${effect1}}} {{effect2=${effect2}}} {{effect3=${effect3}}} {{special=${special}}} {{dc1=[[${dc1}]]}} {{dc2=[[${dc2}]]}} {{dc3=[[${dc3}]]}} ${spellButtons}`;
 
         startRoll(rollTemplate, results => {
             const d20State = getPrimaryD20State(results.results.roll, criticalThreshold);
@@ -7844,7 +7861,7 @@ const runSpellCast = whisper => eventInfo => {
             storeSpellCastState(rowId, values, castState);
 
             if (d20State.criticalSuccess) {
-                restoreAllSpellSlots();
+                refreshSpellSlotsOnCritical();
             } else {
                 setAttrs({
                     [`repeating_spells_${rowId}_spell-slot`]: Math.max(spellSlots - 1, 0)
@@ -7859,7 +7876,9 @@ const runSpellCast = whisper => eventInfo => {
 
             finishRoll(results.rollId, {
                 'critical-success': d20State.criticalSuccess,
-                'critical-failure': d20State.criticalFailure
+                'critical-failure': d20State.criticalFailure,
+                'cast-critical-success': isComplex && !success ? 0 : d20State.criticalSuccess,
+                'resolved-tier': resolvedTier
             });
             if (dustCost > 0) {
                 // The balance may have changed while the player answered the roll prompts.

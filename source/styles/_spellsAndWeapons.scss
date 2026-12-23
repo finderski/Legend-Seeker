@@ -19,6 +19,34 @@
             h2+.config {
                 margin: -38px 0 10px 87px;
             }
+            .spellTotals {
+                display: flex;
+                flex-flow: row nowrap;
+                column-gap: 10px;
+                width: 100%;
+                justify-content: space-evenly;
+                margin: 12px 0 0 0;
+                .fieldLabel {
+                    margin: 0 0 3px 0;
+                }
+                .totalSpellsParagraph {
+                    font-family: var(--mainBody);
+                }
+                .totalSpellsSubtext {
+                    font-size: .75em;
+                    margin: -10px 0 5px 0;
+                }
+                div.spellsKnown,
+                div.totalSpells {
+                    display:flex;
+                    flex-flow:column nowrap;
+                    align-items: center;
+                    width: 48%;
+                    border: 1px solid var(--ink);
+                    border-radius: 5px;
+                    padding: 5px;
+                }
+            }
             .spellsConfigSection {
                 width: 100%;
                 display: flex;
@@ -249,6 +277,10 @@
                             }
                             .dcs {
                                 width: 100%;
+                                .complexSpell[value="1"] ~ .row.dc1,
+                                .complexSpell[value="1"] ~ .row.dc3 {
+                                    display: none;
+                                }
                                 .row {
                                     display: flex;
                                     flex-flow: row wrap;

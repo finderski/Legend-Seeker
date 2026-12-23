@@ -128,8 +128,8 @@ const replaceFailureDamageFormula = (baseDamage, specialDamage) => {
     return baseExpression.replace(replaceableTerm, `(${specialExpression})`);
 };
 
-const getSpellTierData = (values, rowId) =>
-    ['dc1', 'dc2', 'dc3']
+const getSpellTierData = (values, rowId, dcKeys) =>
+    dcKeys
         .map(dcKey => ({
             key: dcKey,
             dc: parseInt(values[`repeating_spells_${rowId}_spell-${dcKey}`], 10) || 0,
@@ -157,9 +157,9 @@ const buildSpellDamageButtons = (rowId, castState, whisper = false) => {
     return buttonParts.join(' ');
 };
 
-const buildSpellDcButtonFields = (rowId, values, whisper = false, failureDcKey = 'dc1') => {
+const buildSpellDcButtonFields = (rowId, values, dcKeys, whisper, failureDcKey) => {
     const buttonFields = [];
-    ['dc1', 'dc2', 'dc3'].forEach(dcKey => {
+    dcKeys.forEach(dcKey => {
         const castState = {
             damage: isValidInlineRollExpression(values[`repeating_spells_${rowId}_${dcKey}-damage`]) ? values[`repeating_spells_${rowId}_${dcKey}-damage`].trim() : '',
             altDamage: dcKey === failureDcKey && isValidInlineRollExpression(values[`repeating_spells_${rowId}_${dcKey}-alt-damage`])
@@ -204,16 +204,20 @@ const storeSpellCastState = (rowId, values, state) => {
     setAttrs(setattrs, { silent: true });
 };
 
-const restoreAllSpellSlots = () => {
+const refreshSpellSlotsOnCritical = () => {
     getSectionIDs('repeating_spells', ids => {
-        const maxFields = ids.map(id => `repeating_spells_${id}_spell-slot_max`);
-        getAttrs(maxFields, values => {
+        const rows = ids.map(id => `repeating_spells_${id}`);
+        const fields = rows.flatMap(row => [`${row}_spell-manual-reset`, `${row}_spell-slot_max`]);
+        getAttrs(fields, values => {
             const setattrs = {};
-            ids.forEach(id => {
-                const maxField = `repeating_spells_${id}_spell-slot_max`;
-                setattrs[`repeating_spells_${id}_spell-slot`] = values[maxField] || 0;
+            rows.forEach(row => {
+                if (Number(values[`${row}_spell-manual-reset`]) !== 1) {
+                    setattrs[`${row}_spell-slot`] = values[`${row}_spell-slot_max`] || 0;
+                }
             });
-            setAttrs(setattrs, { silent: true });
+            if (Object.keys(setattrs).length) {
+                setAttrs(setattrs, { silent: true });
+            }
         });
     });
 };
@@ -242,6 +246,7 @@ const runSpellCast = whisper => eventInfo => {
         'unfavored-school-1',
         'unfavored-school-2',
         `repeating_spells_${rowId}_spell`,
+        `repeating_spells_${rowId}_spell-complex`,
         `repeating_spells_${rowId}_spell-school`,
         `repeating_spells_${rowId}_spell-favored-mod`,
         `repeating_spells_${rowId}_spell-unfavored-mod`,
@@ -317,14 +322,16 @@ const runSpellCast = whisper => eventInfo => {
         const dc1 = parseInt(values[`repeating_spells_${rowId}_spell-dc1`], 10) || 0;
         const dc2 = parseInt(values[`repeating_spells_${rowId}_spell-dc2`], 10) || 0;
         const dc3 = parseInt(values[`repeating_spells_${rowId}_spell-dc3`], 10) || 0;
-        const spellTiers = getSpellTierData(values, rowId);
-        const failureTier = spellTiers[0] || { key: 'dc1', dc: 0, altDamage: '', specialDamage: '' };
+        const isComplex = Number(values[`repeating_spells_${rowId}_spell-complex`]) === 1;
+        const dcKeys = isComplex ? ['dc2'] : ['dc1', 'dc2', 'dc3'];
+        const spellTiers = getSpellTierData(values, rowId, dcKeys);
+        const failureTier = spellTiers[0] || { key: dcKeys[0], dc: 0, altDamage: '', specialDamage: '' };
 
-        const spellButtons = buildSpellDcButtonFields(rowId, values, whisper, failureTier.key);
+        const spellButtons = buildSpellDcButtonFields(rowId, values, dcKeys, whisper, failureTier.key);
         const legendaryPointField = legendaryPointsTotal > 0
             ? '{{legendary-point=?{Spend a Legendary Point?|No,[[0]]|Yes,[[1]]}}}'
             : '{{legendary-point=[[0]]}}';
-        const rollTemplate = `${whisperPrefix}&{template:roll} {{customd20=1}} {{spellcast=roll}} {{name=${characterName}}} {{title=${spellName}}} {{roll=[[${castTerms.join(' + ')}]]}} {{critical-success=[[0]]}} {{critical-failure=[[0]]}} {{school=^{${spellSchool}}}} {{tier=${spellTier}}} {{castingtime=${castingTime}}} {{range=${spellRange}}} {{duration=${spellDuration}}} ${legendaryPointField} {{effect1=${effect1}}} {{effect2=${effect2}}} {{effect3=${effect3}}} {{special=${special}}} {{dc1=[[${dc1}]]}} {{dc2=[[${dc2}]]}} {{dc3=[[${dc3}]]}} ${spellButtons}`;
+        const rollTemplate = `${whisperPrefix}&{template:roll} {{customd20=1}} {{spellcast=roll}} {{name=${characterName}}} {{title=${spellName}}} {{roll=[[${castTerms.join(' + ')}]]}} {{critical-success=[[0]]}} {{critical-failure=[[0]]}} {{cast-critical-success=[[0]]}} {{resolved-tier=[[0]]}} {{school=^{${spellSchool}}}} {{tier=${spellTier}}} {{castingtime=${castingTime}}} {{range=${spellRange}}} {{duration=${spellDuration}}} ${legendaryPointField} {{effect1=${effect1}}} {{effect2=${effect2}}} {{effect3=${effect3}}} {{special=${special}}} {{dc1=[[${dc1}]]}} {{dc2=[[${dc2}]]}} {{dc3=[[${dc3}]]}} ${spellButtons}`;
 
         startRoll(rollTemplate, results => {
             const d20State = getPrimaryD20State(results.results.roll, criticalThreshold);
@@ -370,7 +377,7 @@ const runSpellCast = whisper => eventInfo => {
             storeSpellCastState(rowId, values, castState);
 
             if (d20State.criticalSuccess) {
-                restoreAllSpellSlots();
+                refreshSpellSlotsOnCritical();
             } else {
                 setAttrs({
                     [`repeating_spells_${rowId}_spell-slot`]: Math.max(spellSlots - 1, 0)
@@ -385,7 +392,9 @@ const runSpellCast = whisper => eventInfo => {
 
             finishRoll(results.rollId, {
                 'critical-success': d20State.criticalSuccess,
-                'critical-failure': d20State.criticalFailure
+                'critical-failure': d20State.criticalFailure,
+                'cast-critical-success': isComplex && !success ? 0 : d20State.criticalSuccess,
+                'resolved-tier': resolvedTier
             });
             if (dustCost > 0) {
                 // The balance may have changed while the player answered the roll prompts.

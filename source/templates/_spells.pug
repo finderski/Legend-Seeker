@@ -22,8 +22,20 @@ input(class='hideSection', type='hidden', name='attr_spells_config_toggle', valu
 .spellTotals 
     .spellsKnown 
         // Total number of copies of spells known, excluding innate spells — also show total number of distinct spells
+        label(class="fieldLabel", data-i18n='total-spells-known') Total Spells Known
+        p(class="totalSpellsParagraph")
+            span(class="totalSpells", name='attr_total_known_copies')
+            span(class="totalSpells", data-i18n="known-copies")
+        p(class="totalSpellsSubtext")
+            span(class="totalSpells", name='attr_total_known_distinct')
+            span(class="totalSpells", data-i18n="distinct-spells") 
     .totalSpells
         // Show the total number of spells in memory (this should be the sum of the current slots)
+        label(class="fieldLabel", data-i18n='total-spells-in-memory') Total Spells in Memory
+        p(class="totalSpellsParagraph")
+            span(class="totalSpells", name='attr_total-spells-in-memory')
+            span(class="totalSpells", data-i18n="in-memory")
+        p(class="totalSpellsSubtext", data-i18n="committed-spell-copies") committed spell copies
 input(class="showFavored", type='hidden', name='attr_favored-school', value='none-selected')
 input(class="showUnfavored", type='hidden', name='attr_unfavored-school-1', value='none-selected')
 input(class="showUnfavored", type='hidden', name='attr_unfavored-school-2', value='none-selected')
@@ -48,11 +60,12 @@ fieldset(class='repeating_spells')
             label(class="fieldLabelAbove", data-i18n='spell-name') Spell Name
             input(class='textField spellName', type='text', name='attr_spell', value='', data-i18n-placeholder='spell-name')
         .slots 
-            // label(class="fieldLabelAbove", data-i18n='spell-memory') Slots
-            .slotLabels
-                label(class="fieldLabelAbove", data-i18n='memory') Memory
-                label(class='fieldLabelAbove slotDivider') /
-                label(class="fieldLabelAbove", data-i18n='copies') Copies
+            label(class="fieldLabelAbove", data-i18n='spell-memory') Slots
+            //
+                .slotLabels
+                    label(class="fieldLabelAbove", data-i18n='memory') Memory
+                    label(class='fieldLabelAbove slotDivider') /
+                    label(class="fieldLabelAbove", data-i18n='copies') Copies
             input(class='textField spellSlots', type='text', name='attr_spell-slot', value='', placeholder='1')
             span(class='slotDivider') /
             input(class='textField spellSlots', type='text', name='attr_spell-slot_max', value='', placeholder='1')
@@ -128,7 +141,8 @@ fieldset(class='repeating_spells')
                             h3.headerLabel(data-i18n='failure-damage-abbr') Failure Damage
                     .damageColumn 
                         h3.headerLabel(data-i18n='special-damage-abbr') Special Dmg
-                .row 
+                input(class='complexSpell', type='hidden', name='attr_spell-complex', value='0')
+                .row.dc1 
                     .dcColumn 
                         input(class='textField spellDC1', type='text', name='attr_spell-dc1', value='10')
                     .damageColumn
@@ -146,7 +160,7 @@ fieldset(class='repeating_spells')
                     .effect 
                         label(class="fieldLabelAbove", data-i18n='effect') Effect
                         textarea(class='spellArea spellEffect', name='attr_spell-effect', data-i18n-placeholder='effect')
-                .row 
+                .row.dc2 
                     .dcColumn 
                         input(class='textField spellDC2', type='text', name='attr_spell-dc2', value='15')
                     .damageColumn
@@ -164,7 +178,7 @@ fieldset(class='repeating_spells')
                     .effect 
                         label(class="fieldLabelAbove", data-i18n='effect') Effect
                         textarea(class='spellArea spellEffect', name='attr_spell-effect2', data-i18n-placeholder='effect')
-                .row 
+                .row.dc3 
                     .dcColumn 
                         input(class='textField spellDC3', type='text', name='attr_spell-dc3', value='20')
                     .damageColumn

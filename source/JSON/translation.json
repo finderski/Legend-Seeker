@@ -339,5 +339,11 @@
   "unfavored-spell-mod": "Unfavored Spell Mod",
   "diamond-dust-cost": "Diamond Dust Cost",
   "diamond-dust": "Diamond Dust",
-  "towerless-wizard": "Towerless Wizard"
+  "towerless-wizard": "Towerless Wizard",
+  "total-spells-known": "Total Spells Known",
+  "known-copies": " known copies",
+  "distinct-spells": " distinct spells",
+  "total-spells-in-memory": "Total Spells in Memory",
+  "in-memory": " in memory",
+  "committed-spell-copies": "committed spell copies"
 }

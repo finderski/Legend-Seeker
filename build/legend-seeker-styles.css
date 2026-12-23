@@ -2889,6 +2889,40 @@ label.buttonStyle {
 .ui-dialog .charactersheet .npcView .combat .spells h2 + .config {
   margin: -38px 0 10px 87px;
 }
+.ui-dialog .charactersheet .frontPage .combat .spells .spellTotals,
+.ui-dialog .charactersheet .npcView .combat .spells .spellTotals {
+  display: flex;
+  flex-flow: row nowrap;
+  column-gap: 10px;
+  width: 100%;
+  justify-content: space-evenly;
+  margin: 12px 0 0 0;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .spellTotals .fieldLabel,
+.ui-dialog .charactersheet .npcView .combat .spells .spellTotals .fieldLabel {
+  margin: 0 0 3px 0;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .spellTotals .totalSpellsParagraph,
+.ui-dialog .charactersheet .npcView .combat .spells .spellTotals .totalSpellsParagraph {
+  font-family: var(--mainBody);
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .spellTotals .totalSpellsSubtext,
+.ui-dialog .charactersheet .npcView .combat .spells .spellTotals .totalSpellsSubtext {
+  font-size: 0.75em;
+  margin: -10px 0 5px 0;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .spellTotals div.spellsKnown,
+.ui-dialog .charactersheet .frontPage .combat .spells .spellTotals div.totalSpells,
+.ui-dialog .charactersheet .npcView .combat .spells .spellTotals div.spellsKnown,
+.ui-dialog .charactersheet .npcView .combat .spells .spellTotals div.totalSpells {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+  width: 48%;
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  padding: 5px;
+}
 .ui-dialog .charactersheet .frontPage .combat .spells .spellsConfigSection,
 .ui-dialog .charactersheet .npcView .combat .spells .spellsConfigSection {
   width: 100%;
@@ -3195,6 +3229,12 @@ label.buttonStyle {
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spell-config .dcs,
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spell-config .dcs {
   width: 100%;
+}
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spell-config .dcs .complexSpell[value="1"] ~ .row.dc1,
+.ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spell-config .dcs .complexSpell[value="1"] ~ .row.dc3,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spell-config .dcs .complexSpell[value="1"] ~ .row.dc1,
+.ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spell-config .dcs .complexSpell[value="1"] ~ .row.dc3 {
+  display: none;
 }
 .ui-dialog .charactersheet .frontPage .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spell-config .dcs .row,
 .ui-dialog .charactersheet .npcView .combat .spells .repcontainer[data-groupname=repeating_spells] .repitem .spellContainer .spell-config .dcs .row {
