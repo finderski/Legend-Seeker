@@ -19,6 +19,11 @@ input(class='hideSection', type='hidden', name='attr_spells_config_toggle', valu
     .configDropDown
         label(class="fieldLabelAbove", data-i18n='unfavored-school-2') Unfavored School 2
         +spellSchools('unfavored-school-2')
+.spellTotals 
+    .spellsKnown 
+        // Total number of copies of spells known, excluding innate spells — also show total number of distinct spells
+    .totalSpells
+        // Show the total number of spells in memory (this should be the sum of the current slots)
 input(class="showFavored", type='hidden', name='attr_favored-school', value='none-selected')
 input(class="showUnfavored", type='hidden', name='attr_unfavored-school-1', value='none-selected')
 input(class="showUnfavored", type='hidden', name='attr_unfavored-school-2', value='none-selected')
