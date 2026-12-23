@@ -15,6 +15,45 @@ on('change:repeating_spells:tier-of-spell', function() {
     });
 });
 
+function spellTotalCalculations() {
+    // Get the IDs of all the spells to get a count of total number of unique spells
+    const setattrs = {};
+    getSectionIDs('repeating_spells', function (ids) {
+        const totalUniqueSpells = ids.length;
+        setattrs['total_known_distinct'] = totalUniqueSpells;
+        if(totalUniqueSpells === 0) {
+            setattrs['total_known_copies'] = 0;
+            setattrs['total_known_in_memory'] = 0;
+            setAttrs(setattrs);
+            return;
+        }
+        // get total Copies and total in memory
+        // will need to sum attr_spell-copies for total copies known
+        // will need to sum attr_spell-slot for total in memory
+        // will need to exclude any that are innate (attr_spell-innate)
+        const fields = [];
+        ids.forEach(function (id) {
+            fields.push(`repeating_spells_${id}_spell-copies`);
+            fields.push(`repeating_spells_${id}_spell-slot`);
+            fields.push(`repeating_spells_${id}_spell-innate`);
+        });
+        getAttrs(fields, function (values) {
+            let totalCopies = 0;
+            let totalInMemory = 0;
+            ids.forEach(function (id) {
+                const innate = values[`repeating_spells_${id}_spell-innate`] === '1';
+                if (!innate) {
+                    totalCopies += parseInt(values[`repeating_spells_${id}_spell-copies`], 10) || 0;
+                    totalInMemory += parseInt(values[`repeating_spells_${id}_spell-slot`], 10) || 0;
+                }
+            });
+            setattrs['total_known_copies'] = totalCopies;
+            setattrs['total-spells-in-memory'] = totalInMemory;
+            setAttrs(setattrs);
+        });
+    });
+}
+
 const SPELL_CAST_HISTORY_LIMIT = 10;
 
 const SPELL_ROW_SUFFIXES = [
@@ -329,7 +368,7 @@ const runSpellCast = whisper => eventInfo => {
 
         const spellButtons = buildSpellDcButtonFields(rowId, values, dcKeys, whisper, failureTier.key);
         const legendaryPointField = legendaryPointsTotal > 0
-            ? '{{legendary-point=?{Spend a Legendary Point?|No,[[0]]|Yes,[[1]]}}}'
+            ? '{{legendary-point=?{Use a Legendary Point to ENHANCE your spell?|No,[[0]]|Yes,[[1]]}}}'
             : '{{legendary-point=[[0]]}}';
         const rollTemplate = `${whisperPrefix}&{template:roll} {{customd20=1}} {{spellcast=roll}} {{name=${characterName}}} {{title=${spellName}}} {{roll=[[${castTerms.join(' + ')}]]}} {{critical-success=[[0]]}} {{critical-failure=[[0]]}} {{cast-critical-success=[[0]]}} {{resolved-tier=[[0]]}} {{school=^{${spellSchool}}}} {{tier=${spellTier}}} {{castingtime=${castingTime}}} {{range=${spellRange}}} {{duration=${spellDuration}}} ${legendaryPointField} {{effect1=${effect1}}} {{effect2=${effect2}}} {{effect3=${effect3}}} {{special=${special}}} {{dc1=[[${dc1}]]}} {{dc2=[[${dc2}]]}} {{dc3=[[${dc3}]]}} ${spellButtons}`;
 
@@ -455,4 +494,8 @@ on('sheet:opened', syncAllSpellActionCalls);
 on('change:character_name', syncAllSpellActionCalls);
 on('change:repeating_spells:spell', eventInfo => {
     syncSpellActionCall(getRepeatingSpellRowId(eventInfo.sourceAttribute));
+});
+
+on('change:repeating_spells:spell-name change:repeating_spells:spell-copies change:repeating_spells:spell-slot change:repeating_spells:spell-innate remove:repeating_spells', function () {
+    spellTotalCalculations();
 });

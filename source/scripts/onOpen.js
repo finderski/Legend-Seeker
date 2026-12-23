@@ -234,6 +234,7 @@ on('sheet:opened', function() {
     log('Sheet Opened',"Updating weapon attributes to ensure calculations work", r20color);
     damageThreshold();
     updateWeaponsBabHalfLevel();
+    spellTotalCalculations();
     /*
     getSectionIDs('repeating_weapons', function(ids) {
         getAttrs(['base_attack_bonus','half-level'], function(values) {
