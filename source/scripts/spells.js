@@ -243,22 +243,29 @@ const storeSpellCastState = (rowId, values, state) => {
     setAttrs(setattrs, { silent: true });
 };
 
-const refreshSpellSlotsOnCritical = () => {
-    getSectionIDs('repeating_spells', ids => {
+const updateSpellSlotsAfterCast = (castRowId, criticalSuccess) => {
+    const castSlot = `repeating_spells_${castRowId}_spell-slot`;
+    const spendSlotAndRefresh = ids => {
         const rows = ids.map(id => `repeating_spells_${id}`);
-        const fields = rows.flatMap(row => [`${row}_spell-manual-reset`, `${row}_spell-slot_max`]);
+        const fields = [castSlot, ...rows.flatMap(row => [`${row}_spell-complex`, `${row}_spell-manual-reset`, `${row}_spell-slot_max`])];
         getAttrs(fields, values => {
-            const setattrs = {};
+            const currentSlots = parseInt(values[castSlot], 10) || 0;
+            const setattrs = { [castSlot]: Math.max(0, currentSlots - 1) };
             rows.forEach(row => {
-                if (Number(values[`${row}_spell-manual-reset`]) !== 1) {
+                const isComplex = Number(values[`${row}_spell-complex`]) === 1;
+                const manualReset = Number(values[`${row}_spell-manual-reset`]) === 1;
+                if (!isComplex && !manualReset) {
                     setattrs[`${row}_spell-slot`] = values[`${row}_spell-slot_max`] || 0;
                 }
             });
-            if (Object.keys(setattrs).length) {
-                setAttrs(setattrs, { silent: true });
-            }
+            setAttrs(setattrs, { silent: true }, spellTotalCalculations);
         });
-    });
+    };
+    if (criticalSuccess) {
+        getSectionIDs('repeating_spells', spendSlotAndRefresh);
+    } else {
+        spendSlotAndRefresh([]);
+    }
 };
 
 const showSpellCastPopup = (message) => {
@@ -415,13 +422,7 @@ const runSpellCast = whisper => eventInfo => {
             };
             storeSpellCastState(rowId, values, castState);
 
-            if (d20State.criticalSuccess) {
-                refreshSpellSlotsOnCritical();
-            } else {
-                setAttrs({
-                    [`repeating_spells_${rowId}_spell-slot`]: Math.max(spellSlots - 1, 0)
-                }, { silent: true });
-            }
+            updateSpellSlotsAfterCast(rowId, d20State.criticalSuccess);
 
             if (legendaryPoint) {
                 setAttrs({
