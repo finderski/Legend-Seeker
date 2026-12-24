@@ -223,6 +223,9 @@ on('sheet:opened', function() {
                 });
             });
         }
+        // Updated for the next version and we need to try and set the tiers of spells because we 
+        // moved to a selector instead of an open text field. This is only needed for existing 
+        // characters wherewe are upgrading the sheet.
         else {
             log('Sheet version is up to date', "No updates needed", r20color);
         }

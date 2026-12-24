@@ -1681,7 +1681,7 @@ label.buttonStyle {
 
 .ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol {
   display: flex;
-  flex-flow: column nowrap;
+  flex-flow: row wrap;
   row-gap: 10px;
   width: 100%;
   margin: 0;
@@ -1737,6 +1737,7 @@ label.buttonStyle {
   justify-content: center;
   align-items: center;
   height: 50px;
+  width: 85%;
 }
 .ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .condition .normal,
 .ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .condition .out,
@@ -1772,6 +1773,138 @@ label.buttonStyle {
 .ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .condition .conditionRadio,
 .ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .condition .conditionRadio {
   display: none;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentCondition,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentCondition {
+  width: 14%;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: center;
+  align-items: center;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentCondition .persistentConditionInput,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentCondition .persistentConditionInput {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentCondition .persistentConditionIcon,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentCondition .persistentConditionIcon {
+  font-family: "Pictos";
+  text-align: center;
+  font-size: 2em;
+  opacity: 0.5;
+  color: var(--ink);
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentCondition .persistentConditionIcon:hover,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentCondition .persistentConditionIcon:hover {
+  opacity: 0.7;
+  cursor: pointer;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentCondition .persistentConditionInput:checked ~ .persistentConditionIcon,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentCondition .persistentConditionInput:checked ~ .persistentConditionIcon {
+  opacity: 1;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentCondition .persistentConditionInput:checked ~ .persistentConditionIcon:hover,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentCondition .persistentConditionInput:checked ~ .persistentConditionIcon:hover {
+  color: var(--gold);
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .minus1,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .minus2,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .minus6,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .minus10,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .uodp,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .minus1,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .minus2,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .minus6,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .minus10,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .uodp {
+  pointer-events: none;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-1 [Condition: -1]"] ~ .minus1,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-1 [Condition: -1]"] ~ .minus1 {
+  pointer-events: auto;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-2 [Condition: -2]"] ~ .minus1,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-2 [Condition: -2]"] ~ .minus2,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-2 [Condition: -2]"] ~ .minus1,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-2 [Condition: -2]"] ~ .minus2 {
+  pointer-events: auto;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-6 [Condition: -6]"] ~ .minus1,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-6 [Condition: -6]"] ~ .minus2,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-6 [Condition: -6]"] ~ .minus6,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-6 [Condition: -6]"] ~ .minus1,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-6 [Condition: -6]"] ~ .minus2,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-6 [Condition: -6]"] ~ .minus6 {
+  pointer-events: auto;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-10 [Condition: -10]"] ~ .minus1,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-10 [Condition: -10]"] ~ .minus2,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-10 [Condition: -10]"] ~ .minus6,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-10 [Condition: -10]"] ~ .minus10,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-10 [Condition: -10]"] ~ .minus1,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-10 [Condition: -10]"] ~ .minus2,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-10 [Condition: -10]"] ~ .minus6,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-10 [Condition: -10]"] ~ .minus10 {
+  pointer-events: auto;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-10 [Unconscious or Deceased]"] ~ .minus1,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-10 [Unconscious or Deceased]"] ~ .minus2,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-10 [Unconscious or Deceased]"] ~ .minus6,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-10 [Unconscious or Deceased]"] ~ .minus10,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .conditionToggle[value="-10 [Unconscious or Deceased]"] ~ .uodp,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-10 [Unconscious or Deceased]"] ~ .minus1,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-10 [Unconscious or Deceased]"] ~ .minus2,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-10 [Unconscious or Deceased]"] ~ .minus6,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-10 [Unconscious or Deceased]"] ~ .minus10,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .conditionToggle[value="-10 [Unconscious or Deceased]"] ~ .uodp {
+  pointer-events: auto;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition1][value="-1"] ~ .condition.zero,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition1][value="-1"] ~ .condition.zero {
+  pointer-events: none;
+  opacity: 0.5;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition2][value="-2"] ~ .condition.zero,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition2][value="-2"] ~ .condition.minusOne,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition2][value="-2"] ~ .condition.zero,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition2][value="-2"] ~ .condition.minusOne {
+  pointer-events: none;
+  opacity: 0.5;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition3][value="-6"] ~ .condition.zero,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition3][value="-6"] ~ .condition.minusOne,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition3][value="-6"] ~ .condition.minusTwo,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition3][value="-6"] ~ .condition.zero,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition3][value="-6"] ~ .condition.minusOne,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition3][value="-6"] ~ .condition.minusTwo {
+  pointer-events: none;
+  opacity: 0.5;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition4][value="-10"] ~ .condition.zero,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition4][value="-10"] ~ .condition.minusOne,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition4][value="-10"] ~ .condition.minusTwo,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition4][value="-10"] ~ .condition.minusSix,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition4][value="-10"] ~ .condition.zero,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition4][value="-10"] ~ .condition.minusOne,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition4][value="-10"] ~ .condition.minusTwo,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition4][value="-10"] ~ .condition.minusSix {
+  pointer-events: none;
+  opacity: 0.5;
+}
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition5][value="-10"] ~ .condition.zero,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition5][value="-10"] ~ .condition.minusOne,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition5][value="-10"] ~ .condition.minusTwo,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition5][value="-10"] ~ .condition.minusSix,
+.ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .persistentConditionInput[name=attr_persistent_condition5][value="-10"] ~ .condition.minusTen,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition5][value="-10"] ~ .condition.zero,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition5][value="-10"] ~ .condition.minusOne,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition5][value="-10"] ~ .condition.minusTwo,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition5][value="-10"] ~ .condition.minusSix,
+.ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .persistentConditionInput[name=attr_persistent_condition5][value="-10"] ~ .condition.minusTen {
+  pointer-events: none;
+  opacity: 0.5;
 }
 .ui-dialog .charactersheet .frontPage .middleSection .twoByOne .secondCol .momentum,
 .ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions .momentum {

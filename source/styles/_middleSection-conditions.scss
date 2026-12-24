@@ -1,9 +1,10 @@
 @use './mixins/sheet-scope' as *;
+@use 'mixins/disabledCondition' as *;
 
 .frontPage .middleSection .twoByOne .secondCol {
     @include sheet-scope {
         display: flex;
-        flex-flow: column nowrap;
+        flex-flow: row wrap;
         row-gap: 10px;
         width: 100%;
         margin: 0;
@@ -43,6 +44,7 @@
             justify-content: center;
             align-items: center;
             height: 50px;
+            width: 85%;
             .normal,
             .out {
                 width: 95%;
@@ -73,6 +75,123 @@
                 display: none;
             }
         }
+        .persistentCondition {
+            width: 14%;
+            display: flex;
+            flex-flow: row nowrap;
+            justify-content: center;
+            align-items: center;
+            .persistentConditionInput {
+                width: 0;
+                height: 0;
+                opacity: 0;
+            }
+            .persistentConditionIcon {
+                font-family: 'Pictos';
+                text-align: center;
+                font-size: 2em;
+                opacity: 0.5;
+                color: var(--ink);
+                &:hover {
+                    opacity: 0.7;
+                    cursor: pointer;
+                }
+            }
+            .persistentConditionInput:checked ~ .persistentConditionIcon {
+                opacity: 1;
+                &:hover {
+                    color: var(--gold);
+                }
+            }
+        }
+        .minus1,
+        .minus2,
+        .minus6,
+        .minus10,
+        .uodp {
+            pointer-events: none;
+        }
+        
+        .conditionToggle {
+            &[value="-1 [Condition: -1]"] {
+                ~ .minus1 {
+                    pointer-events: auto;
+                }
+            }
+            &[value="-2 [Condition: -2]"] {
+                ~ .minus1,
+                ~ .minus2 {
+                    pointer-events: auto;
+                }
+            }
+            &[value="-6 [Condition: -6]"] {
+                ~ .minus1,
+                ~ .minus2,
+                ~ .minus6 {
+                    pointer-events: auto;
+                }
+            }
+            &[value="-10 [Condition: -10]"] {
+                ~ .minus1,
+                ~ .minus2,
+                ~ .minus6,
+                ~ .minus10 {
+                    pointer-events: auto;
+                }
+            }
+            &[value="-10 [Unconscious or Deceased]"] {
+                ~ .minus1,
+                ~ .minus2,
+                ~ .minus6,
+                ~ .minus10,
+                ~ .uodp {
+                    pointer-events: auto;
+                }
+            }
+        }
+
+        .persistentConditionInput {
+            &[name="attr_persistent_condition1"][value="-1"] {
+                ~ .condition.zero {
+                    @include disableCondition;
+                }
+            }
+
+            &[name="attr_persistent_condition2"][value="-2"] {
+                ~ .condition.zero,
+                ~ .condition.minusOne {
+                    @include disableCondition;
+                }
+            }
+
+            &[name="attr_persistent_condition3"][value="-6"] {
+                ~ .condition.zero,
+                ~ .condition.minusOne,
+                ~ .condition.minusTwo {
+                    @include disableCondition;
+                }
+            }
+
+            &[name="attr_persistent_condition4"][value="-10"] {
+                ~ .condition.zero,
+                ~ .condition.minusOne,
+                ~ .condition.minusTwo,
+                ~ .condition.minusSix {
+                    @include disableCondition;
+                }
+            }
+
+            &[name="attr_persistent_condition5"][value="-10"] {
+                ~ .condition.zero,
+                ~ .condition.minusOne,
+                ~ .condition.minusTwo,
+                ~ .condition.minusSix,
+                ~ .condition.minusTen {
+                    @include disableCondition;
+                }
+            }
+        }
+
         .momentum {
             display: flex;
             flex-flow: row wrap;

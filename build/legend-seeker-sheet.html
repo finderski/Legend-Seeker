@@ -658,6 +658,11 @@
         <div class="secondCol">
           <h3 class="headerLabel" data-i18n="conditions">CONDITIONS</h3>
           <!-- Conditions Section-->
+          <input class="persistentConditionInput" type="hidden" name="attr_persistent_condition1" value="0"/>
+          <input class="persistentConditionInput" type="hidden" name="attr_persistent_condition2" value="0"/>
+          <input class="persistentConditionInput" type="hidden" name="attr_persistent_condition3" value="0"/>
+          <input class="persistentConditionInput" type="hidden" name="attr_persistent_condition4" value="0"/>
+          <input class="persistentConditionInput" type="hidden" name="attr_persistent_condition5" value="0"/>
           <input class="conditionToggle" type="hidden" name="attr_condition_selected" value="0 [Normal]"/>
           <label class="condition zero"> 
             <div class="normal" data-i18n="normal">Normal </div>
@@ -674,6 +679,9 @@
               <input class="conditionRadio" type="radio" name="attr_condition" value="-1 [Condition: -1]"/>
             </div>
           </label>
+          <label class="persistentCondition minus1">
+            <input class="persistentConditionInput" type="checkbox" name="attr_persistent_condition1" value="-1"/><span class="persistentConditionIcon">0</span>
+          </label>
           <label class="condition minusTwo"> 
             <div class="penalty">—2</div>
             <div class="description">
@@ -682,6 +690,9 @@
             <div class="conditionSelector"> 
               <input class="conditionRadio" type="radio" name="attr_condition" value="-2 [Condition: -2]"/>
             </div>
+          </label>
+          <label class="persistentCondition minus2">
+            <input class="persistentConditionInput" type="checkbox" name="attr_persistent_condition2" value="-2"/><span class="persistentConditionIcon">0</span>
           </label>
           <label class="condition minusSix"> 
             <div class="penalty">—6</div>
@@ -692,6 +703,9 @@
               <input class="conditionRadio" type="radio" name="attr_condition" value="-6 [Condition: -6]"/>
             </div>
           </label>
+          <label class="persistentCondition minus6">
+            <input class="persistentConditionInput" type="checkbox" name="attr_persistent_condition3" value="-6"/><span class="persistentConditionIcon">0</span>
+          </label>
           <label class="condition minusTen"> 
             <div class="penalty">—10</div>
             <div class="description">
@@ -701,11 +715,17 @@
               <input class="conditionRadio" type="radio" name="attr_condition" value="-10 [Condition: -10]"/>
             </div>
           </label>
+          <label class="persistentCondition minus10">
+            <input class="persistentConditionInput" type="checkbox" name="attr_persistent_condition4" value="-10"/><span class="persistentConditionIcon">0</span>
+          </label>
           <label class="condition uod">
             <div class="out" data-i18n="unconscious-or-deceased">Unconscious or Deceased </div>
             <div class="conditionSelector"> 
               <input class="conditionRadio" type="radio" name="attr_condition" value="-10 [Unconscious or Deceased]"/>
             </div>
+          </label>
+          <label class="persistentCondition uodp">
+            <input class="persistentConditionInput" type="checkbox" name="attr_persistent_condition5" value="-10"/><span class="persistentConditionIcon">0</span>
           </label>
           <div class="momentum"> 
             <h3 class="headerLabel">Momentum</h3>
@@ -1857,6 +1877,11 @@
         <!-- Conditions Section-->
         <div class="conditions">
           <h3 class="headerLabel" data-i18n="conditions">CONDITIONS</h3>
+          <input class="persistentConditionInput" type="hidden" name="attr_persistent_condition1" value="0"/>
+          <input class="persistentConditionInput" type="hidden" name="attr_persistent_condition2" value="0"/>
+          <input class="persistentConditionInput" type="hidden" name="attr_persistent_condition3" value="0"/>
+          <input class="persistentConditionInput" type="hidden" name="attr_persistent_condition4" value="0"/>
+          <input class="persistentConditionInput" type="hidden" name="attr_persistent_condition5" value="0"/>
           <input class="conditionToggle" type="hidden" name="attr_condition_selected" value="0 [Normal]"/>
           <label class="condition zero"> 
             <div class="normal" data-i18n="normal">Normal </div>
@@ -1873,6 +1898,9 @@
               <input class="conditionRadio" type="radio" name="attr_condition" value="-1 [Condition: -1]"/>
             </div>
           </label>
+          <label class="persistentCondition minus1">
+            <input class="persistentConditionInput" type="checkbox" name="attr_persistent_condition1" value="-1"/><span class="persistentConditionIcon">0</span>
+          </label>
           <label class="condition minusTwo"> 
             <div class="penalty">—2</div>
             <div class="description">
@@ -1881,6 +1909,9 @@
             <div class="conditionSelector"> 
               <input class="conditionRadio" type="radio" name="attr_condition" value="-2 [Condition: -2]"/>
             </div>
+          </label>
+          <label class="persistentCondition minus2">
+            <input class="persistentConditionInput" type="checkbox" name="attr_persistent_condition2" value="-2"/><span class="persistentConditionIcon">0</span>
           </label>
           <label class="condition minusSix"> 
             <div class="penalty">—6</div>
@@ -1891,6 +1922,9 @@
               <input class="conditionRadio" type="radio" name="attr_condition" value="-6 [Condition: -6]"/>
             </div>
           </label>
+          <label class="persistentCondition minus6">
+            <input class="persistentConditionInput" type="checkbox" name="attr_persistent_condition3" value="-6"/><span class="persistentConditionIcon">0</span>
+          </label>
           <label class="condition minusTen"> 
             <div class="penalty">—10</div>
             <div class="description">
@@ -1900,11 +1934,17 @@
               <input class="conditionRadio" type="radio" name="attr_condition" value="-10 [Condition: -10]"/>
             </div>
           </label>
+          <label class="persistentCondition minus10">
+            <input class="persistentConditionInput" type="checkbox" name="attr_persistent_condition4" value="-10"/><span class="persistentConditionIcon">0</span>
+          </label>
           <label class="condition uod">
             <div class="out" data-i18n="unconscious-or-deceased">Unconscious or Deceased </div>
             <div class="conditionSelector"> 
               <input class="conditionRadio" type="radio" name="attr_condition" value="-10 [Unconscious or Deceased]"/>
             </div>
+          </label>
+          <label class="persistentCondition uodp">
+            <input class="persistentConditionInput" type="checkbox" name="attr_persistent_condition5" value="-10"/><span class="persistentConditionIcon">0</span>
           </label>
           <div class="momentum"> 
             <h3 class="headerLabel">Momentum</h3>
@@ -6277,6 +6317,9 @@ on('sheet:opened', function() {
                 });
             });
         }
+        // Updated for the next version and we need to try and set the tiers of spells because we 
+        // moved to a selector instead of an open text field. This is only needed for existing 
+        // characters wherewe are upgrading the sheet.
         else {
             log('Sheet version is up to date', "No updates needed", r20color);
         }
