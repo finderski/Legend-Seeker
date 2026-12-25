@@ -15,6 +15,41 @@ on('change:repeating_spells:tier-of-spell', function() {
     });
 });
 
+function restoreSpellSlots(type) {
+    const setattrs = {};
+    getSectionIDs('repeating_spells', function(ids) {
+        const totalSpells = ids.length;
+        if(totalSpells === 0) {
+            log("Spell Recovery","No spells on character sheet...exiting restoreSpellSlots","darkgreen");
+            return;
+        }
+        const fields = [];
+        ids.forEach(function (id) {
+            fields.push(`repeating_spells_${id}_spell`);
+            fields.push(`repeating_spells_${id}_spell-slot_max`);
+            fields.push(`repeating_spells_${id}_spell-manual-reset`);
+        });
+        getAttrs(fields, function(value) {
+            ids.forEach(function(id) {
+                const spellName = value[`repeating_spells_${id}_spell`] || "unknown spell";
+                const slotMax = parseInt(value[`repeating_spells_${id}_spell-slot_max`], 10) || 0;
+                const manualReset = parseInt(value[`repeating_spells_${id}_spell-manual-reset`], 10) || 0;
+                //set spell-slot = to max
+                if (!manualReset) {
+                    setattrs[`repeating_spells_${id}_spell-slot`] = slotMax;
+                }
+                else {
+                    log("Spell Recovery", `Can't restore ${spellName}, because it's manual reset only`, "darkgreen");
+                }
+            });
+
+            if (Object.keys(setattrs).length > 0) {
+                setAttrs(setattrs);
+            }
+        });
+    });
+}
+
 function spellTotalCalculations() {
     // Get the IDs of all the spells to get a count of total number of unique spells
     const setattrs = {};

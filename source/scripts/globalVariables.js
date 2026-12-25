@@ -20,6 +20,19 @@ const atkFields = ["repeating_weapons_weapon-base-attack-bonus", "repeating_weap
 // For Spells
 const spellTierDCs = [[[10,20,30],[10,20,30]], [[10,15,20],[15,20,25]], [[15,20,25],[20,25,30]], [[20,25,30],[25,30,35]], [[25,30,35],[30,35,40]], [[30,35,40],[30,35,40]]];
 
+//Condition Track
+const conditionTrack = [
+    ["0 [Normal]", null],
+    ["-1 [Condition: -1]", "persistent_condition1"],
+    ["-2 [Condition: -2]", "persistent_condition2"],
+    ["-6 [Condition: -6]", "persistent_condition3"],
+    ["-10 [Condition: -10]", "persistent_condition4"],
+    ["-10 [Unconscious or Deceased]", "persistent_condition5"]
+];
+
+// Short/Long Rest fields to be retrieved
+const elementsOfRest = ['current_character_type','monster_type','stamina','stamina_max','level','minion_level','monster_level','constitution','condition','persistent_condition1','persistent_condition2','persistent_condition3','persistent_condition4','persistent_condition5'];
+
 // Size Modifiers
 const sizeModifiers = {
     fine: {

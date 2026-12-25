@@ -47,6 +47,11 @@
 
 .ui-dialog .nav-tabs {
   font-family: var(--decorative);
+  border-bottom: 1px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--parchment);
 }
 
 .ui-dialog .nav-tabs > li.active > a {
@@ -55,10 +60,11 @@
   text-decoration-color: var(--gold);
 }
 
+/*
 .ui-dialog .nav-tabs {
-  border-bottom: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
 }
-
+*/
 .ui-dialog .nav-tabs > li:not(:active) > a:hover,
 .ui-dialog .nav-tabs > li:not(:active) > a:focus {
   background-color: var(--gold);
@@ -448,16 +454,36 @@ label.buttonStyle {
   font-size: 0.65em;
   font-family: var(--title);
   color: var(--ink);
+  position: sticky;
+  top: 44px;
+  z-index: 100;
+  background-color: var(--parchment);
 }
 .sheetVersion label.sheetVersionLabel {
   width: fit-content;
   margin: -3px 10px 10px 0;
 }
 
+@keyframes buttonbarShadow {
+  from {
+    box-shadow: none;
+  }
+  to {
+    box-shadow: 0 6px 6px -6px rgba(0, 0, 0, 0.4);
+  }
+}
 .buttonbar {
   display: flex;
-  margin-bottom: 20px;
+  margin: -5px 0 5px 0;
+  padding-bottom: 15px;
   align-items: flex-end;
+  position: sticky;
+  top: 69px;
+  z-index: 100;
+  background-color: var(--parchment);
+  animation: buttonbarShadow linear both;
+  animation-timeline: scroll(nearest block);
+  animation-range: 0px 15px;
 }
 .buttonbar button[type=action].topButton {
   width: 120px;
@@ -501,6 +527,20 @@ label.buttonStyle {
   height: 35px;
   font-family: "Noto Emoji";
   font-size: 2em;
+}
+.buttonbar button[type=action].rest {
+  padding: 0 5px;
+  width: 42px;
+  font-family: "Noto Emoji";
+  font-size: 2em;
+  border: none;
+  padding: 5px;
+  position: relative;
+  top: 5px;
+  margin-left: auto;
+}
+.buttonbar button[type=action].rest + .rest {
+  margin-left: 0;
 }
 
 .maindiv .selectedTab[value="1"] + .buttonbar > button[type=action].characterSheet,
@@ -1691,7 +1731,7 @@ label.buttonStyle {
 
 .ui-dialog .charactersheet .npcView .middleSection .conditionsCol .conditions {
   display: flex;
-  flex-flow: column;
+  flex-flow: row wrap;
   row-gap: 10px;
   padding: 0;
   margin: 0;

@@ -507,3 +507,50 @@ on('clicked:use-monster-legendary-points', function(eventInfo) {
         });
     });
 });
+
+//Short Rest and Long Rest Buttons
+on('clicked:short_rest', function() {
+    //level only = PC (or PC type character)
+    //Level with minion_level and/or monster_level = Monster/NPC
+    getAttrs(elementsOfRest, function(value){
+        const isPC = (parseInt(value.current_character_type, 10) || 1) === 1;
+        const monsterType = value.monster_type;
+        const level = parseInt(value.level, 10) || 0;
+        const minionLevel = parseInt(value.minion_level, 10) || 0;
+        const monsterLevel = parseInt(value.monster_level, 10) || 0;
+        let condition = value.condition;
+        let stamina = parseInt(value.stamina, 10) || 0;
+        const maxSP = parseInt(value.stamina_max, 10) || 0;
+        const conScore = parseInt(value.constitution, 10) || 3;
+        const setattrs = {};
+        if (isPC) {
+            //restore stamina points
+            const quarterMaxSP = Math.floor(maxSP/4);
+            const conScoreSP = Math.floor(conScore/2);
+            setattrs['stamina'] = Math.min(maxSP, stamina + Math.max(quarterMaxSP, conScoreSP));
+            if (condition === "0 [Normal]") {
+                // no condition to restore
+                log("Condition","No condition to heal","darkgreen");
+            }
+            else {
+                const currentIndex = conditionTrack.findIndex(entry => entry[0] === condition);
+                let recoveredCondition = condition;
+                for (let i = currentIndex; i >= 0; i--) {
+                    const [conditionValue, persistentAttr] = conditionTrack[i];
+                    recoveredCondition = conditionValue;
+                    if (persistentAttr && parseInt(value[persistentAttr], 10) < 0) {
+                        break;
+                    }
+                }
+                setattrs['condition'] = recoveredCondition;
+                setattrs['condition_selected'] = recoveredCondition;
+            }
+            //call spell slot restoration function (found in spells.js)
+            restoreSpellSlots('short');
+        }
+        setAttrs(setattrs);
+    })
+});
+on('clicked:long_rest', function() {
+    //TBD
+});

@@ -41,6 +41,10 @@
     <button class="topButton resourcesSheet" type="action" name="act_backsheet_2" data-i18n-title="resources" data-i18n="resources">Resources</button>
     <!-- button(class='topButton conciseSheet' type='action', name="act_concise_4" data-i18n-title='concise', data-i18n='concise') Concise-->
     <button class="topButton settingsSheet" type="action" name="act_settings_3" data-i18n-title="settings" data-i18n="settings">Settings</button>
+    <button class="topButton rest" type="action" name="act_short_rest" data-i18n-title="short-rest">&#x23F3;
+    </button>
+    <button class="topButton rest" type="action" name="act_long_rest" data-i18n-title="long-rest">&#x26FA;
+    </button>
   </div>
   <div class="frontPage">
     <h1 class="sheetTitle" data-i18n="character-score-sheet">Character Score Sheet</h1>
@@ -5870,6 +5874,19 @@ const atkFields = ["repeating_weapons_weapon-base-attack-bonus", "repeating_weap
 // For Spells
 const spellTierDCs = [[[10,20,30],[10,20,30]], [[10,15,20],[15,20,25]], [[15,20,25],[20,25,30]], [[20,25,30],[25,30,35]], [[25,30,35],[30,35,40]], [[30,35,40],[30,35,40]]];
 
+//Condition Track
+const conditionTrack = [
+    ["0 [Normal]", null],
+    ["-1 [Condition: -1]", "persistent_condition1"],
+    ["-2 [Condition: -2]", "persistent_condition2"],
+    ["-6 [Condition: -6]", "persistent_condition3"],
+    ["-10 [Condition: -10]", "persistent_condition4"],
+    ["-10 [Unconscious or Deceased]", "persistent_condition5"]
+];
+
+// Short/Long Rest fields to be retrieved
+const elementsOfRest = ['current_character_type','monster_type','stamina','stamina_max','level','minion_level','monster_level','constitution','condition','persistent_condition1','persistent_condition2','persistent_condition3','persistent_condition4','persistent_condition5'];
+
 // Size Modifiers
 const sizeModifiers = {
     fine: {
@@ -7543,6 +7560,41 @@ on('change:repeating_spells:tier-of-spell', function() {
     });
 });
 
+function restoreSpellSlots(type) {
+    const setattrs = {};
+    getSectionIDs('repeating_spells', function(ids) {
+        const totalSpells = ids.length;
+        if(totalSpells === 0) {
+            log("Spell Recovery","No spells on character sheet...exiting restoreSpellSlots","darkgreen");
+            return;
+        }
+        const fields = [];
+        ids.forEach(function (id) {
+            fields.push(`repeating_spells_${id}_spell`);
+            fields.push(`repeating_spells_${id}_spell-slot_max`);
+            fields.push(`repeating_spells_${id}_spell-manual-reset`);
+        });
+        getAttrs(fields, function(value) {
+            ids.forEach(function(id) {
+                const spellName = value[`repeating_spells_${id}_spell`] || "unknown spell";
+                const slotMax = parseInt(value[`repeating_spells_${id}_spell-slot_max`], 10) || 0;
+                const manualReset = parseInt(value[`repeating_spells_${id}_spell-manual-reset`], 10) || 0;
+                //set spell-slot = to max
+                if (!manualReset) {
+                    setattrs[`repeating_spells_${id}_spell-slot`] = slotMax;
+                }
+                else {
+                    log("Spell Recovery", `Can't restore ${spellName}, because it's manual reset only`, "darkgreen");
+                }
+            });
+
+            if (Object.keys(setattrs).length > 0) {
+                setAttrs(setattrs);
+            }
+        });
+    });
+}
+
 function spellTotalCalculations() {
     // Get the IDs of all the spells to get a count of total number of unique spells
     const setattrs = {};
@@ -8538,4 +8590,50 @@ on('clicked:use-monster-legendary-points', function(eventInfo) {
     });
 });
 
+//Short Rest and Long Rest Buttons
+on('clicked:short_rest', function() {
+    //level only = PC (or PC type character)
+    //Level with minion_level and/or monster_level = Monster/NPC
+    getAttrs(elementsOfRest, function(value){
+        const isPC = (parseInt(value.current_character_type, 10) || 1) === 1;
+        const monsterType = value.monster_type;
+        const level = parseInt(value.level, 10) || 0;
+        const minionLevel = parseInt(value.minion_level, 10) || 0;
+        const monsterLevel = parseInt(value.monster_level, 10) || 0;
+        let condition = value.condition;
+        let stamina = parseInt(value.stamina, 10) || 0;
+        const maxSP = parseInt(value.stamina_max, 10) || 0;
+        const conScore = parseInt(value.constitution, 10) || 3;
+        const setattrs = {};
+        if (isPC) {
+            //restore stamina points
+            const quarterMaxSP = Math.floor(maxSP/4);
+            const conScoreSP = Math.floor(conScore/2);
+            setattrs['stamina'] = Math.min(maxSP, stamina + Math.max(quarterMaxSP, conScoreSP));
+            if (condition === "0 [Normal]") {
+                // no condition to restore
+                log("Condition","No condition to heal","darkgreen");
+            }
+            else {
+                const currentIndex = conditionTrack.findIndex(entry => entry[0] === condition);
+                let recoveredCondition = condition;
+                for (let i = currentIndex; i >= 0; i--) {
+                    const [conditionValue, persistentAttr] = conditionTrack[i];
+                    recoveredCondition = conditionValue;
+                    if (persistentAttr && parseInt(value[persistentAttr], 10) < 0) {
+                        break;
+                    }
+                }
+                setattrs['condition'] = recoveredCondition;
+                setattrs['condition_selected'] = recoveredCondition;
+            }
+            //call spell slot restoration function (found in spells.js)
+            restoreSpellSlots('short');
+        }
+        setAttrs(setattrs);
+    })
+});
+on('clicked:long_rest', function() {
+    //TBD
+});
 </script>

@@ -1,6 +1,7 @@
 {
   "cast" : "Cast",
   "copies" : "Copies",
+  "long-rest" : "Long Rest",
   "lore" : "Lore",
   "tier" : "Tier",
   "weapons" : "Weapons",
@@ -132,6 +133,7 @@
   "critical-damage" : "Critical Damage",
   "double-critical" : "Double Crit",
   "constitution-abbr" : "CON",
+  "short-rest" : "Short Rest",
   "resource-name" : "Resource Name",
   "strength" : "Strength",
   "plant" : "Plant",

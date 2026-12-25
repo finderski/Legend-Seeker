@@ -42,6 +42,11 @@
 
 .ui-dialog .nav-tabs {
     font-family: var(--decorative);
+    border-bottom: 1px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--parchment);
 }
 
 .ui-dialog .nav-tabs > li.active > a {
@@ -49,10 +54,11 @@
     color: var(--parchment);
     text-decoration-color: var(--gold);
 }
-
+/*
 .ui-dialog .nav-tabs {
     border-bottom: 1px solid var(--gold);
 }
+*/
 
 .ui-dialog .nav-tabs > li:not(:active) > a:hover,
 .ui-dialog .nav-tabs > li:not(:active) > a:focus {
@@ -432,6 +438,10 @@ label.buttonStyle {
     font-size: .65em;
     font-family: var(--title);
     color: var(--ink);
+    position: sticky;
+    top: 44px;
+    z-index: 100;
+    background-color: var(--parchment);
     label.sheetVersionLabel {
         width: fit-content;
         margin: -3px 10px 10px 0;

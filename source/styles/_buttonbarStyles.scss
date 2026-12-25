@@ -1,11 +1,27 @@
 @use './mixins/sheet-scope' as *;
 
-
+@keyframes buttonbarShadow {
+    from {
+        box-shadow: none;
+    }
+    to {
+        box-shadow: 0 6px 6px -6px rgba(0, 0, 0, 0.4);
+    }
+}
 
 .buttonbar {
     display: flex;
-    margin-bottom: 20px;
+    margin: -5px 0 5px 0;
+    padding-bottom: 15px;
     align-items: flex-end;
+    position: sticky;
+    top: 69px;
+    z-index: 100;
+    background-color: var(--parchment);
+    animation: buttonbarShadow linear both;
+    animation-timeline: scroll(nearest block);
+    animation-range: 0px 15px;
+
     button[type='action'].topButton {
         width: 120px;
     }
@@ -49,6 +65,21 @@
         height: 35px;
         font-family: 'Noto Emoji';
         font-size: 2em;
+    }
+
+    button[type='action'].rest {
+        padding: 0 5px;
+        width: 42px;
+        font-family: 'Noto Emoji';
+        font-size: 2em;
+        border: none;
+        padding: 5px;
+        position: relative;
+        top: 5px;
+        margin-left: auto;
+        & + .rest {
+            margin-left: 0;
+        }
     }
 }
 

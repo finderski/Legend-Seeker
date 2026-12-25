@@ -345,5 +345,7 @@
   "distinct-spells": " distinct spells",
   "total-spells-in-memory": "Total Spells in Memory",
   "in-memory": " in memory",
-  "committed-spell-copies": "committed spell copies"
+  "committed-spell-copies": "committed spell copies",
+  "short-rest": "Short Rest",
+  "long-rest": "Long Rest"
 }
