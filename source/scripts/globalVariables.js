@@ -30,8 +30,11 @@ const conditionTrack = [
     ["-10 [Unconscious or Deceased]", "persistent_condition5"]
 ];
 
+// Condition Tracking
+const conditionTracking = ['condition','persistent_condition1','persistent_condition2','persistent_condition3','persistent_condition4','persistent_condition5'];
+
 // Short/Long Rest fields to be retrieved
-const elementsOfRest = ['current_character_type','monster_type','stamina','stamina_max','level','minion_level','monster_level','constitution','condition','persistent_condition1','persistent_condition2','persistent_condition3','persistent_condition4','persistent_condition5'];
+const elementsOfRest = ['current_character_type','monster_type','hitpoints', 'hitpoints_max','stamina','stamina_max','level','minion_level','monster_level','constitution','constitution_adjusted','strength','strength_adjusted','condition','persistent_condition1','persistent_condition2','persistent_condition3','persistent_condition4','persistent_condition5'];
 
 // Size Modifiers
 const sizeModifiers = {

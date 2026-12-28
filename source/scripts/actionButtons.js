@@ -508,6 +508,39 @@ on('clicked:use-monster-legendary-points', function(eventInfo) {
     });
 });
 
+function restoreConditionTrack() {
+    getAttrs(conditionTracking, function(value) {
+        const condition = value.condition;
+        const setattrs = {};
+        if (condition === "0 [Normal]") {
+            // no condition to restore
+            log("Condition","No condition to heal","darkgreen");
+        }
+        else {
+            const currentIndex = conditionTrack.findIndex(entry => entry[0] === condition);
+            if(currentIndex === -1) {
+                log("Condition",`Unknown Condition: ${condition}`, "darkgreen");
+                return;
+            }
+            
+            let recoveredCondition = condition;
+            for (let i = currentIndex; i >= 0; i--) {
+                const [conditionValue, persistentAttr] = conditionTrack[i];
+                recoveredCondition = conditionValue;
+                if (persistentAttr && parseInt(value[persistentAttr], 10) < 0) {
+                    break;
+                }
+            } 
+
+            if (recoveredCondition !== condition) {
+                setattrs['condition'] = recoveredCondition;
+            setattrs['condition_selected'] = recoveredCondition;
+            setAttrs(setattrs);
+            }
+        }
+    });
+}
+
 //Short Rest and Long Rest Buttons
 on('clicked:short_rest', function() {
     //level only = PC (or PC type character)
@@ -518,39 +551,128 @@ on('clicked:short_rest', function() {
         const level = parseInt(value.level, 10) || 0;
         const minionLevel = parseInt(value.minion_level, 10) || 0;
         const monsterLevel = parseInt(value.monster_level, 10) || 0;
-        let condition = value.condition;
+        // let condition = value.condition;
         let stamina = parseInt(value.stamina, 10) || 0;
+        let hitpoints = parseInt(value.hitpoints, 10) || 0;
+        const maxHP = parseInt(value.hitpoints_max, 10) || 0;
         const maxSP = parseInt(value.stamina_max, 10) || 0;
-        const conScore = parseInt(value.constitution, 10) || 3;
+        const conScore = parseInt(value.constitution, 10) || 0;
+        const adjConScore = parseInt(value.constitution_adjusted, 10) || 0;
+        const strScore = parseInt(value.strength, 10) || 0;
+        const adjStrScore = parseInt(value.strength_adjusted, 10) || 0;
+        
+        //For Stamina Points
+        /*
+        const quarterMaxSP = Math.floor(maxSP/4);
+        const quarterMaxHP = Math.floor(maxHP/4);
+        const conScoreSP = Math.floor(conScore/2);
+        const adjConScoreSP = Math.floor(adjConScore/2);
+        const strScoreSP = Math.floor(strScore/2);
+        const adjStrScoreSP = Math.floor(adjStrScore/2);
+        */
+
         const setattrs = {};
-        if (isPC) {
+        // Determine which ability score to use
+        const recoveryScore = isPC ? conScore :
+            (conScore === 0 ? adjStrScore : adjConScore);
+
+        // Determine which resource to restore
+        const usesStamina = isPC || level > 0;
+        const currentPoints = usesStamina ? stamina : hitpoints;
+        const maxPoints = usesStamina ? maxSP : maxHP;
+        const recoveryAttr = usesStamina ? 'stamina' : 'hitpoints';
+
+        // Calculate recovery
+        const quarterMax = Math.floor(maxPoints / 4);
+        const halfScore = Math.floor(recoveryScore / 2);
+        const recoveryPoints = Math.max(quarterMax, halfScore);
+
+        // Restore points
+        setattrs[recoveryAttr] = Math.min(maxPoints, currentPoints + recoveryPoints);
+
+        /*if (isPC) {
             //restore stamina points
-            const quarterMaxSP = Math.floor(maxSP/4);
-            const conScoreSP = Math.floor(conScore/2);
             setattrs['stamina'] = Math.min(maxSP, stamina + Math.max(quarterMaxSP, conScoreSP));
-            if (condition === "0 [Normal]") {
-                // no condition to restore
-                log("Condition","No condition to heal","darkgreen");
-            }
-            else {
-                const currentIndex = conditionTrack.findIndex(entry => entry[0] === condition);
-                let recoveredCondition = condition;
-                for (let i = currentIndex; i >= 0; i--) {
-                    const [conditionValue, persistentAttr] = conditionTrack[i];
-                    recoveredCondition = conditionValue;
-                    if (persistentAttr && parseInt(value[persistentAttr], 10) < 0) {
-                        break;
-                    }
-                }
-                setattrs['condition'] = recoveredCondition;
-                setattrs['condition_selected'] = recoveredCondition;
-            }
-            //call spell slot restoration function (found in spells.js)
-            restoreSpellSlots('short');
         }
+        else if (level > 0) {
+            //Monster which will have Stamina Points and may have a modified Constitution
+            setattrs['stamina'] = conScore === 0 ?
+                Math.min(maxSP, stamina + Math.max(quarterMaxSP, adjStrScoreSP)) :
+                Math.min(maxSP, stamina + Math.max(quarterMaxSP, adjConScoreSP));
+        }
+        else {
+            //restore hit points instead
+            setattrs['hitpoints'] = conScore === 0 ? 
+                Math.min(maxHP, hitpoints + Math.max(quarterMaxHP, adjStrScoreSP)) :
+                Math.min(maxHP, hitpoints + Math.max(quarterMaxHP, adjConScoreSP));
+        }
+        */
+
+        // Condition Healing
+        /*
+        if (condition === "0 [Normal]") {
+            // no condition to restore
+            log("Condition","No condition to heal","darkgreen");
+        }
+        else {
+            const currentIndex = conditionTrack.findIndex(entry => entry[0] === condition);
+            let recoveredCondition = condition;
+            for (let i = currentIndex; i >= 0; i--) {
+                const [conditionValue, persistentAttr] = conditionTrack[i];
+                recoveredCondition = conditionValue;
+                if (persistentAttr && parseInt(value[persistentAttr], 10) < 0) {
+                    break;
+                }
+            }
+            setattrs['condition'] = recoveredCondition;
+            setattrs['condition_selected'] = recoveredCondition;
+        }
+        */
+
+        //call spell slot restoration function (found in spells.js)
+        restoreConditionTrack();
+        restoreSpellSlots('short');
+
         setAttrs(setattrs);
     })
 });
+
 on('clicked:long_rest', function() {
-    //TBD
+    getAttrs(elementsOfRest, function(value){
+        const isPC = (parseInt(value.current_character_type, 10) || 1) === 1;
+        const level = parseInt(value.level, 10) || 0;
+        const minionLevel = parseInt(value.minion_level, 10) || 0;
+        const monsterLevel = parseInt(value.monster_level, 10) || 0;
+        const hitpoints = parseInt(value.hitpoints, 10) || 0;
+        const maxHP = parseInt(value.hitpoints_max, 10) || 0;
+        const stamina = parseInt(value.stamina, 10) || 0;
+        const maxSP = parseInt(value.stamina_max, 10) || 0;
+        const conScore = parseInt(value.constitution, 10) || 0;
+        const adjConScore = parseInt(value.constitution_adjusted, 10) || 0;
+        const adjStrScore = parseInt(value.strength_adjusted, 10) || 0;
+
+        const setattrs = {};
+        //Restore Condition
+        restoreConditionTrack();
+        //Restore Spells
+        restoreSpellSlots('long');
+        //Restore SP to Maximum
+        const usesStamina = isPC || level > 0;
+
+        if (usesStamina && stamina !== maxSP) {
+            setattrs['stamina'] = maxSP;
+        }
+        //Restore HP
+        if(hitpoints < maxHP) {
+            const recoveryScore = conScore === 0 ? adjStrScore : adjConScore;
+            const hpRecovery = isPC ? level :
+                 usesStamina ? level + minionLevel + monsterLevel : 
+                 Math.max(recoveryScore, Math.floor(maxHP * .25));
+
+            setattrs['hitpoints'] = Math.min(maxHP, hitpoints + hpRecovery);
+        }
+        if (Object.keys(setattrs).length > 0) {
+            setAttrs(setattrs);
+        }
+    });
 });
