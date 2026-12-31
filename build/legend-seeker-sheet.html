@@ -736,9 +736,43 @@
             <input class="momentumInput" type="number" name="attr_momentum"/><span>/</span>
             <input class="momentumInput" type="number" name="attr_momentum_max"/>
           </div>
-          <div class="languages"> 
+          <div class="languagesEtc">
             <h3 class="headerLabel" data-i18n="languages">LANGUAGES</h3>
-            <textarea class="languagesInput" name="attr_languages" data-i18n-placeholder="enter-known-languages-here" placeholder="Enter known languages here..."></textarea>
+            <div class="qualityField"> 
+              <input class="moveCog" type="hidden" name="attr_languages" value=""/>
+              <label class="cog">
+                <input class="hiddenInput" type="checkbox" name="attr_show-language-field" value="1"/><span class="configIcon notoIcon showField">&#x2295;</span><span class="configIcon notoIcon hideField">&#x2296;</span>
+              </label>
+              <input class="showField" type="hidden" name="attr_show-language-field" value="0"/>
+              <textarea class="qualityInput" name="attr_languages" data-i18n-placeholder="enter-known-languages-here" placeholder="Enter known languages here..."></textarea><span class="qualityDisplay" name="attr_languages"></span>
+            </div>
+            <h3 class="headerLabel" data-i18n="weaknesses">Weaknesses</h3>
+            <div class="qualityField"> 
+              <input class="moveCog" type="hidden" name="attr_weakness" value=""/>
+              <label class="cog">
+                <input class="hiddenInput" type="checkbox" name="attr_show-weakness-field" value="1"/><span class="configIcon notoIcon showField">&#x2295;</span><span class="configIcon notoIcon hideField">&#x2296;</span>
+              </label>
+              <input class="showField" type="hidden" name="attr_show-weakness-field" value="0"/>
+              <textarea class="qualityInput" name="attr_weakness" data-i18n-placeholder="enter-weaknesses-here" placeholder="Enter weaknesses here..."></textarea><span class="qualityDisplay" name="attr_weakness"></span>
+            </div>
+            <h3 class="headerLabel" data-i18n="resistances">Weaknesses</h3>
+            <div class="qualityField"> 
+              <input class="moveCog" type="hidden" name="attr_resistance" value=""/>
+              <label class="cog">
+                <input class="hiddenInput" type="checkbox" name="attr_show-resistances-field" value="1"/><span class="configIcon notoIcon showField">&#x2295;</span><span class="configIcon notoIcon hideField">&#x2296;</span>
+              </label>
+              <input class="showField" type="hidden" name="attr_show-resistances-field" value="0"/>
+              <textarea class="qualityInput" name="attr_resistance" data-i18n-placeholder="enter-resistances-here" placeholder="Enter weaknesses here..."></textarea><span class="qualityDisplay" name="attr_resistance"></span>
+            </div>
+            <h3 class="headerLabel" data-i18n="immunities">Immunities</h3>
+            <div class="qualityField"> 
+              <input class="moveCog" type="hidden" name="attr_immunity" value=""/>
+              <label class="cog">
+                <input class="hiddenInput" type="checkbox" name="attr_show-immunities-field" value="1"/><span class="configIcon notoIcon showField">&#x2295;</span><span class="configIcon notoIcon hideField">&#x2296;</span>
+              </label>
+              <input class="showField" type="hidden" name="attr_show-immunities-field" value="0"/>
+              <textarea class="qualityInput" name="attr_immunity" data-i18n-placeholder="enter-immunities-here" placeholder="Enter weaknesses here..."></textarea><span class="qualityDisplay" name="attr_immunity"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -1996,9 +2030,45 @@
             <input class="momentumInput" type="number" name="attr_momentum_max"/>
           </div>
         </div>
-        <div class="languages"> 
-          <h3 class="headerLabel" data-i18n="languages">LANGUAGES</h3>
-          <textarea class="languagesInput" name="attr_languages" data-i18n-placeholder="enter-known-languages-here" placeholder="Enter known languages here..."></textarea>
+        <div class="languagesEtc">
+          <div class="languagesEtc">
+            <h3 class="headerLabel" data-i18n="languages">LANGUAGES</h3>
+            <div class="qualityField"> 
+              <input class="moveCog" type="hidden" name="attr_languages" value=""/>
+              <label class="cog">
+                <input class="hiddenInput" type="checkbox" name="attr_show-language-field" value="1"/><span class="configIcon notoIcon showField">&#x2295;</span><span class="configIcon notoIcon hideField">&#x2296;</span>
+              </label>
+              <input class="showField" type="hidden" name="attr_show-language-field" value="0"/>
+              <textarea class="qualityInput" name="attr_languages" data-i18n-placeholder="enter-known-languages-here" placeholder="Enter known languages here..."></textarea><span class="qualityDisplay" name="attr_languages"></span>
+            </div>
+            <h3 class="headerLabel" data-i18n="weaknesses">Weaknesses</h3>
+            <div class="qualityField"> 
+              <input class="moveCog" type="hidden" name="attr_weakness" value=""/>
+              <label class="cog">
+                <input class="hiddenInput" type="checkbox" name="attr_show-weakness-field" value="1"/><span class="configIcon notoIcon showField">&#x2295;</span><span class="configIcon notoIcon hideField">&#x2296;</span>
+              </label>
+              <input class="showField" type="hidden" name="attr_show-weakness-field" value="0"/>
+              <textarea class="qualityInput" name="attr_weakness" data-i18n-placeholder="enter-weaknesses-here" placeholder="Enter weaknesses here..."></textarea><span class="qualityDisplay" name="attr_weakness"></span>
+            </div>
+            <h3 class="headerLabel" data-i18n="resistances">Weaknesses</h3>
+            <div class="qualityField"> 
+              <input class="moveCog" type="hidden" name="attr_resistance" value=""/>
+              <label class="cog">
+                <input class="hiddenInput" type="checkbox" name="attr_show-resistances-field" value="1"/><span class="configIcon notoIcon showField">&#x2295;</span><span class="configIcon notoIcon hideField">&#x2296;</span>
+              </label>
+              <input class="showField" type="hidden" name="attr_show-resistances-field" value="0"/>
+              <textarea class="qualityInput" name="attr_resistance" data-i18n-placeholder="enter-resistances-here" placeholder="Enter weaknesses here..."></textarea><span class="qualityDisplay" name="attr_resistance"></span>
+            </div>
+            <h3 class="headerLabel" data-i18n="immunities">Immunities</h3>
+            <div class="qualityField"> 
+              <input class="moveCog" type="hidden" name="attr_immunity" value=""/>
+              <label class="cog">
+                <input class="hiddenInput" type="checkbox" name="attr_show-immunities-field" value="1"/><span class="configIcon notoIcon showField">&#x2295;</span><span class="configIcon notoIcon hideField">&#x2296;</span>
+              </label>
+              <input class="showField" type="hidden" name="attr_show-immunities-field" value="0"/>
+              <textarea class="qualityInput" name="attr_immunity" data-i18n-placeholder="enter-immunities-here" placeholder="Enter weaknesses here..."></textarea><span class="qualityDisplay" name="attr_immunity"></span>
+            </div>
+          </div>
         </div>
       </div>
     </div>

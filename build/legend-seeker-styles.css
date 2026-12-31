@@ -964,8 +964,9 @@ label.buttonStyle {
 }
 
 .ui-dialog .charactersheet .frontPage .middleSection .twoByOne .firstCol .threeBythree {
-  grid-template-columns: [attributes] 49.5% [stamina] 24.5% [hit-points] 24.5%;
-  grid-template-rows: [row-1 stamina hit-points] auto [row-2 corruption] auto [row-3 saves] auto;
+  grid-template-columns: [attributes] 2fr [stamina] 1fr [hit-points] 1fr;
+  grid-template-rows: [row-1 stamina hit-points] max-content [row-2 corruption] auto [row-3] max-content;
+  align-content: start;
   gap: 5px;
 }
 .ui-dialog .charactersheet .frontPage .middleSection .twoByOne .firstCol .threeBythree .headerRow .headerLabel,
@@ -986,7 +987,8 @@ label.buttonStyle {
   grid-column-end: 2;
   grid-row-start: 1;
   grid-row-end: row-3;
-  row-gap: 10px;
+  row-gap: 30px;
+  align-content: flex-start;
 }
 .ui-dialog .charactersheet .frontPage .middleSection .twoByOne .firstCol .threeBythree .attributesSection .headerRow,
 .ui-dialog .charactersheet .frontPage .middleSection .twoByOne .firstCol .threeBythree .attributesSection .attribute-row {
@@ -1371,9 +1373,8 @@ label.buttonStyle {
 }
 .ui-dialog .charactersheet .frontPage .middleSection .twoByOne .firstCol .threeBythree .stamina .secondWind,
 .ui-dialog .charactersheet .npcView .middleSection .attributesEtc .staminaHpCorruption .stamina .secondWind {
-  margin: 15px 0;
-  position: absolute;
-  bottom: -10px;
+  margin: 35px 0 0 0;
+  position: static;
 }
 .ui-dialog .charactersheet .frontPage .middleSection .twoByOne .firstCol .threeBythree .hitPoints .adjustedSpeed,
 .ui-dialog .charactersheet .frontPage .middleSection .twoByOne .firstCol .threeBythree .hitPoints .showAdjustedSpeed[value="-2"] + .speed,
@@ -1730,6 +1731,7 @@ label.buttonStyle {
   width: 100%;
   margin: 0;
   padding: 0;
+  align-content: flex-start;
   font-synthesis: unset !important;
 }
 
@@ -1974,14 +1976,40 @@ label.buttonStyle {
   font-synthesis: unset !important;
 }
 
-.languages {
+.languagesEtc {
   width: 100%;
   display: flex;
   flex-flow: column nowrap;
   align-items: center;
   margin-top: 5px;
 }
-.languages .languagesInput {
+.languagesEtc .qualityField {
+  display: flex;
+  flex-flow: row nowrap;
+  width: 100%;
+}
+.languagesEtc .qualityField .moveCog[value=""] + .cog {
+  position: relative;
+  top: -25px;
+}
+.languagesEtc .qualityField .cog {
+  width: auto;
+  font-size: 1em;
+}
+.languagesEtc .qualityField .cog .hiddenInput {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.languagesEtc .qualityField .cog .showField,
+.languagesEtc .qualityField .cog .hideField {
+  display: none;
+}
+.languagesEtc .qualityField .cog .hiddenInput:not(:checked) + .showField,
+.languagesEtc .qualityField .cog .hiddenInput:checked ~ .hideField {
+  display: inline;
+}
+.languagesEtc .qualityField .qualityInput {
   width: 95%;
   height: 105px;
   padding: 5px;
@@ -1990,6 +2018,10 @@ label.buttonStyle {
   background-color: transparent;
   color: var(--ink);
   font-family: var(--mainBody);
+}
+.languagesEtc .qualityField .showField[value="0"] + textarea.qualityInput,
+.languagesEtc .qualityField .showField[value="1"] ~ span.qualityDisplay {
+  display: none;
 }
 
 .ui-dialog .charactersheet .frontPage .middleSection .twoByOne .firstCol .threeBythree .defensiveSaves,
@@ -3137,6 +3169,7 @@ label.buttonStyle {
 .ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .labelButton.notoIcon {
   font-size: 2em;
   border: none;
+  box-shadow: none;
 }
 .ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .labelButton.notoIcon:hover,
 .ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .labelButton.notoIcon:hover {

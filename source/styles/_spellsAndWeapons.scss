@@ -80,6 +80,7 @@
                 .labelButton.notoIcon {
                     font-size: 2em;
                     border: none;
+                    box-shadow: none;
                     &:hover {
                         background-color: var(--parchment);
                         color: var(--dragon-wing);

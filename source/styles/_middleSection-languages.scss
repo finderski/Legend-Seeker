@@ -1,17 +1,47 @@
-.languages{
+.languagesEtc {
     width: 100%;
     display: flex;
     flex-flow: column nowrap;
     align-items: center;
     margin-top: 5px;
-    .languagesInput {
-        width: 95%;
-        height: 105px;
-        padding: 5px;
-        border: .25px solid var(--ink);
-        resize: none;
-        background-color: transparent;
-        color: var(--ink);
-        font-family: var(--mainBody);
+    .qualityField {
+        display: flex;
+        flex-flow: row nowrap;
+        width: 100%;
+        .moveCog[value=""] + .cog {
+            position: relative;
+            top: -25px;
+        }
+        .cog {
+            width: auto;
+            font-size: 1em;
+            .hiddenInput {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+            .showField,
+            .hideField {
+                display: none;
+            }
+            .hiddenInput:not(:checked) + .showField,
+            .hiddenInput:checked ~ .hideField {
+                display: inline;
+            }
+        }
+        .qualityInput {
+            width: 95%;
+            height: 105px;
+            padding: 5px;
+            border: .25px solid var(--ink);
+            resize: none;
+            background-color: transparent;
+            color: var(--ink);
+            font-family: var(--mainBody);
+        }
+        .showField[value="0"] + textarea.qualityInput,
+        .showField[value="1"] ~ span.qualityDisplay {
+            display: none;
+        }
     }
 }

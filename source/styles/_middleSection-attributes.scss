@@ -2,9 +2,12 @@
 
 .frontPage .middleSection .twoByOne .firstCol .threeBythree {
     @include sheet-scope {
-        grid-template-columns: [attributes] 49.5% [stamina] 24.5% [hit-points] 24.5%;
+        //grid-template-columns: [attributes] 49.5% [stamina] 24.5% [hit-points] 24.5%;
+        grid-template-columns: [attributes] 2fr [stamina] 1fr [hit-points] 1fr;
         // grid-template-rows: [row-1 stamina hit-points] 45% [row-2 corruption] 22% [row-3 saves] 33%;
-        grid-template-rows: [row-1 stamina hit-points] auto [row-2 corruption] auto [row-3 saves] auto;
+        //grid-template-rows: [row-1 stamina hit-points] auto [row-2 corruption] auto [row-3 saves] auto;
+        grid-template-rows: [row-1 stamina hit-points] max-content [row-2 corruption] auto [row-3] max-content;
+        align-content: start;
         gap: 5px;
         .headerRow .headerLabel,
         .attribute-row .headerLabel,
@@ -24,7 +27,8 @@
             grid-column-end: 2;
             grid-row-start: 1;
             grid-row-end: row-3;
-            row-gap: 10px;
+            row-gap: 30px;
+            align-content: flex-start;
             .headerRow,
             .attribute-row {
                 width: 100%;

@@ -348,9 +348,16 @@
   "committed-spell-copies": "committed spell copies",
   "short-rest": "Short Rest",
   "long-rest": "Long Rest",
+  "combat": "Combat",
   "current-stamina": "Current Stamina",
   "current-hp": "Current HP",
   "new-round": "New Round",
   "grab-attack": "Grab Attack",
-  "grapple-attack": "Grapple Attack"
+  "grapple-attack": "Grapple Attack",
+  "weaknesses": "Weaknesses",
+  "enter-weaknesses-here": "Enter weaknesses here...",
+  "resistances": "Resistances",
+  "enter-resistances-here": "Enter resistances here...",
+  "immunities": "Immunities",
+  "enter-immunities-here": "Enter immunities here..."
 }
