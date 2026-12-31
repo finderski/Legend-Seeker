@@ -787,6 +787,16 @@
       "oF" : 0,
       "oS" : 1
     },
+    "\/source\/templates\/_combat.pug" : {
+      "cB" : 0,
+      "cOD" : 1,
+      "ft" : 512,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/build\/templates\/_combat.html",
+      "oF" : 0,
+      "oS" : 1
+    },
     "\/source\/templates\/_concise.pug" : {
       "cB" : 0,
       "cOD" : 1,

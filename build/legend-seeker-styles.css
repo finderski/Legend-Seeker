@@ -447,6 +447,10 @@ label.buttonStyle {
   opacity: 1;
 }
 
+.notoIcon {
+  font-family: "Noto Emoji" !important;
+}
+
 .sheetVersion {
   display: flex;
   flex-flow: row nowrap;
@@ -3040,12 +3044,209 @@ label.buttonStyle {
   font-synthesis: unset !important;
 }
 
+@keyframes buttonbarShadow {
+  from {
+    box-shadow: none;
+  }
+  to {
+    box-shadow: 0 6px 6px -6px rgba(0, 0, 0, 0.4);
+  }
+}
 .ui-dialog .charactersheet .frontPage .combat,
 .ui-dialog .charactersheet .npcView .combat {
   display: flex;
-  flex-flow: row nowrap;
+  flex-flow: row wrap;
   column-gap: 10px;
   width: 100%;
+  margin: -15px 0 0 0;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons,
+.ui-dialog .charactersheet .npcView .combat .combatButtons {
+  width: 100%;
+  display: flex;
+  flex-flow: row wrap;
+  margin: 0 0 10px 0;
+  padding-bottom: 10px;
+  position: sticky;
+  top: 120px;
+  z-index: 99;
+  background-color: var(--parchment);
+  animation: buttonbarShadow linear both;
+  animation-timeline: scroll(nearest block);
+  animation-range: 600px 615px;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .wide,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .wide {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .wide .cog,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .wide .cog {
+  width: auto;
+  cursor: pointer;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .wide .cog .notoIcon,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .wide .cog .notoIcon {
+  font-size: 0.65em;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .wide .cog .hiddenInput:not(:checked) + .configIcon,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .wide .cog .hiddenInput:not(:checked) + .configIcon {
+  opacity: 0.5;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .wide .cog .hiddenInput:checked + .configIcon,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .wide .cog .hiddenInput:checked + .configIcon {
+  opacity: 1;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .wide .cog:hover .hiddenInput:not(:checked) + .configIcon,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .wide .cog:hover .hiddenInput:not(:checked) + .configIcon {
+  opacity: 0.75;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .wide .cog:hover .hiddenInput:checked + .configIcon,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .wide .cog:hover .hiddenInput:checked + .configIcon {
+  opacity: 0.6;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .buttons,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .buttons {
+  display: none;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons {
+  display: flex;
+  width: 100%;
+  flex-flow: row nowrap;
+  justify-content: space-evenly;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .stamina,
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .hitPoints,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .stamina,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .hitPoints {
+  width: 15%;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .stamina .textField,
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .stamina .xPointInput,
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .hitPoints .textField,
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .hitPoints .xPointInput,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .stamina .textField,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .stamina .xPointInput,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .hitPoints .textField,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .hitPoints .xPointInput {
+  text-align: center;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .labelButton.notoIcon,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .labelButton.notoIcon {
+  font-size: 2em;
+  border: none;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .labelButton.notoIcon:hover,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .labelButton.notoIcon:hover {
+  background-color: var(--parchment);
+  color: var(--dragon-wing);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions {
+  width: 15%;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 5px;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .fieldLabelAbove,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .fieldLabelAbove {
+  text-align: center;
+  border-bottom: 0.5px solid var(--ink);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCount,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCount {
+  display: none;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .selectorLabel,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .selectorLabel {
+  flex: 1 1 30%;
+  align-self: center;
+  align-items: center;
+  align-content: center;
+  font-size: 2em;
+  font-weight: bold;
+  text-align: center;
+  margin: 10px 0 0 0;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .selectorLabel:hover,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .selectorLabel:hover {
+  cursor: pointer;
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="0"] ~ .selectorLabel > .one-action,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="0"] ~ .selectorLabel > .one-action {
+  color: var(--ink);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="0"] ~ .selectorLabel > .one-action:hover,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="0"] ~ .selectorLabel > .one-action:hover {
+  color: var(--dragon-wing);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="0"] ~ .selectorLabel > .two-actions,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="0"] ~ .selectorLabel > .two-actions {
+  color: var(--gold);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="0"] ~ .selectorLabel > .two-actions:hover,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="0"] ~ .selectorLabel > .two-actions:hover {
+  color: var(--dragon-wing);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="0"] ~ .selectorLabel > .three-actions,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="0"] ~ .selectorLabel > .three-actions {
+  color: var(--gold);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="0"] ~ .selectorLabel > .three-actions:hover,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="0"] ~ .selectorLabel > .three-actions:hover {
+  color: var(--dragon-wing);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-4"] ~ .selectorLabel > .one-action,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-4"] ~ .selectorLabel > .one-action {
+  color: var(--gold);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-4"] ~ .selectorLabel > .one-action:hover,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-4"] ~ .selectorLabel > .one-action:hover {
+  color: var(--dragon-wing);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-4"] ~ .selectorLabel > .two-actions,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-4"] ~ .selectorLabel > .two-actions {
+  color: var(--ink);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-4"] ~ .selectorLabel > .two-actions:hover,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-4"] ~ .selectorLabel > .two-actions:hover {
+  color: var(--dragon-wing);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-4"] ~ .selectorLabel > .three-actions,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-4"] ~ .selectorLabel > .three-actions {
+  color: var(--gold);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-4"] ~ .selectorLabel > .three-actions:hover,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-4"] ~ .selectorLabel > .three-actions:hover {
+  color: var(--dragon-wing);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-8"] ~ .selectorLabel > .one-action,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-8"] ~ .selectorLabel > .one-action {
+  color: var(--gold);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-8"] ~ .selectorLabel > .one-action:hover,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-8"] ~ .selectorLabel > .one-action:hover {
+  color: var(--dragon-wing);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-8"] ~ .selectorLabel > .two-actions,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-8"] ~ .selectorLabel > .two-actions {
+  color: var(--gold);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-8"] ~ .selectorLabel > .two-actions:hover,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-8"] ~ .selectorLabel > .two-actions:hover {
+  color: var(--dragon-wing);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-8"] ~ .selectorLabel > .three-actions,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-8"] ~ .selectorLabel > .three-actions {
+  color: var(--ink);
+}
+.ui-dialog .charactersheet .frontPage .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-8"] ~ .selectorLabel > .three-actions:hover,
+.ui-dialog .charactersheet .npcView .combat .combatButtons .showCombatButtons[value="1"] + .buttons .numberOfActions .actionCounter[value="-8"] ~ .selectorLabel > .three-actions:hover {
+  color: var(--dragon-wing);
 }
 .ui-dialog .charactersheet .frontPage .combat .spells,
 .ui-dialog .charactersheet .npcView .combat .spells {

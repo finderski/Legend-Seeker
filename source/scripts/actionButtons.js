@@ -676,3 +676,8 @@ on('clicked:long_rest', function() {
         }
     });
 });
+
+on('clicked:new-round', function() {
+    restoreSpellSlots('tier0');
+    setAttrs({"multi-action-penalty": 0});
+});

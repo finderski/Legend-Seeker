@@ -1,12 +1,174 @@
 @use './mixins/sheet-scope' as *;
 
+@keyframes buttonbarShadow {
+    from {
+        box-shadow: none;
+    }
+    to {
+        box-shadow: 0 6px 6px -6px rgba(0, 0, 0, 0.4);
+    }
+}
+
 .frontPage .combat,
 .npcView .combat {
     @include sheet-scope {
         display: flex;
-        flex-flow: row nowrap;
+        flex-flow: row wrap;
         column-gap: 10px;
         width: 100%;
+        margin: -15px 0 0 0;
+        .combatButtons {
+            width: 100%;
+            display: flex;
+            flex-flow: row wrap;
+            margin: 0 0 10px 0;
+            padding-bottom: 10px;
+            position: sticky;
+            top: 120px;
+            z-index: 99;
+            background-color: var(--parchment);
+            animation: buttonbarShadow linear both;
+            animation-timeline: scroll(nearest block);
+            animation-range: 600px 615px;
+            .wide {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                .cog {
+                    width: auto;
+                    cursor: pointer;
+
+                    .notoIcon {
+                        font-size: .65em;
+                    }
+
+                    .hiddenInput:not(:checked) + .configIcon {
+                        opacity: 0.5;
+                    }
+
+                    .hiddenInput:checked + .configIcon {
+                        opacity: 1;
+                    }
+
+                    &:hover {
+                        .hiddenInput:not(:checked) + .configIcon {
+                            opacity: 0.75;
+                        }
+
+                        .hiddenInput:checked + .configIcon {
+                            opacity: 0.6;
+                        }
+                    }
+                }
+            }
+            .buttons {
+                display: none;
+            }
+            .showCombatButtons[value="1"] + .buttons {
+                display: flex;
+                width: 100%;
+                flex-flow: row nowrap;
+                justify-content: space-evenly;
+                .stamina,
+                .hitPoints {
+                    width: 15%;
+                    .textField,
+                    .xPointInput {
+                        text-align: center;
+                    }
+                }
+                .labelButton.notoIcon {
+                    font-size: 2em;
+                    border: none;
+                    &:hover {
+                        background-color: var(--parchment);
+                        color: var(--dragon-wing);
+                    }
+                }
+                .numberOfActions {
+                    width: 15%;
+                    display: flex;
+                    flex-flow: row wrap;
+                    justify-content: center;
+                    align-items: center;
+                    column-gap: 5px;
+                    .fieldLabelAbove {
+                        text-align: center;
+                        border-bottom: .5px solid var(--ink);
+                    }
+                    .actionCount {
+                        display: none;
+                    }
+                    .selectorLabel {
+                        flex: 1 1 30%;
+                        align-self: center;
+                        align-items: center;
+                        align-content: center;
+                        font-size: 2em;
+                        font-weight: bold;
+                        text-align: center;
+                        margin: 10px 0 0 0;
+                        &:hover {
+                            cursor: pointer;
+                        }
+                    }
+                    .actionCounter[value='0'] ~ .selectorLabel > .one-action {
+                        color: var(--ink);
+                        &:hover {
+                            color: var(--dragon-wing);
+                        }
+                    }
+                    .actionCounter[value='0'] ~ .selectorLabel > .two-actions {
+                        color: var(--gold);
+                        &:hover {
+                            color: var(--dragon-wing);
+                        }
+                    }
+                    .actionCounter[value='0'] ~ .selectorLabel > .three-actions {
+                        color: var(--gold);
+                        &:hover {
+                            color: var(--dragon-wing);
+                        }
+                    }
+                    .actionCounter[value='-4'] ~ .selectorLabel > .one-action {
+                        color: var(--gold);
+                        &:hover {
+                            color: var(--dragon-wing);
+                        }
+                    }
+                    .actionCounter[value='-4'] ~ .selectorLabel > .two-actions {
+                        color: var(--ink);
+                        &:hover {
+                            color: var(--dragon-wing);
+                        }
+                    }
+                    .actionCounter[value='-4'] ~ .selectorLabel > .three-actions {
+                        color: var(--gold);
+                        &:hover {
+                            color: var(--dragon-wing);
+                        }
+                    }
+                    .actionCounter[value='-8'] ~ .selectorLabel > .one-action {
+                        color: var(--gold);
+                        &:hover {
+                            color: var(--dragon-wing);
+                        }
+                    }
+                    .actionCounter[value='-8'] ~ .selectorLabel > .two-actions {
+                        color: var(--gold);
+                        &:hover {
+                            color: var(--dragon-wing);
+                        }
+                    }
+                    .actionCounter[value='-8'] ~ .selectorLabel > .three-actions {
+                        color: var(--ink);
+                        &:hover {
+                            color: var(--dragon-wing);
+                        }
+                    }
+                }
+            }
+        }
         .spells {
             display: flex;
             flex-flow: column;

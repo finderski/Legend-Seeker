@@ -84,6 +84,8 @@ include ./mixins/_mixin_spell_schools.pug
                 span(name="attr_total_sr")
         hr.sectionDivider
         .combat
+            .combatButtons 
+                include _combat.pug
             input(class="hideSection", type="hidden", name="attr_mana-tap_hider", value="0")
             .spells 
                 include _spells.pug
@@ -183,6 +185,8 @@ include ./mixins/_mixin_spell_schools.pug
         include _legendaryAbilities.pug
         hr.sectionDivider
         .combat
+            .combatButtons 
+                include _combat.pug
             input(class="hideSection", type="hidden", name="attr_mana-tap_hider", value="0")
             .spells 
                 include _spells.pug

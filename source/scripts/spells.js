@@ -28,18 +28,23 @@ function restoreSpellSlots(type) {
             fields.push(`repeating_spells_${id}_spell`);
             fields.push(`repeating_spells_${id}_spell-slot_max`);
             fields.push(`repeating_spells_${id}_spell-manual-reset`);
+            fields.push(`repeating_spells_${id}_tier-of-spell`);
         });
         getAttrs(fields, function(value) {
             ids.forEach(function(id) {
                 const spellName = value[`repeating_spells_${id}_spell`] || "unknown spell";
                 const slotMax = parseInt(value[`repeating_spells_${id}_spell-slot_max`], 10) || 0;
                 const manualReset = parseInt(value[`repeating_spells_${id}_spell-manual-reset`], 10) || 0;
+                const spellTier = value[`repeating_spells_${id}_tier-of-spell`];
                 //set spell-slot = to max
-                if (!manualReset) {
-                    setattrs[`repeating_spells_${id}_spell-slot`] = slotMax;
+                if (manualReset) {
+                    log("Spell Recovery", `Can't restore ${spellName}, because it's manual reset only`, "darkgreen");
+                }
+                else if (type === "tier0" && spellTier !== "0-0") {
+                    log("Spell Recovery", `Skipping ${spellName}, because it's not a Tier 0 spell`, "darkgreen");
                 }
                 else {
-                    log("Spell Recovery", `Can't restore ${spellName}, because it's manual reset only`, "darkgreen");
+                    setattrs[`repeating_spells_${id}_spell-slot`] = slotMax;
                 }
             });
 

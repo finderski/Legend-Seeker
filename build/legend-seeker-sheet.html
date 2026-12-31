@@ -757,6 +757,46 @@
     </div>
     <hr class="sectionDivider"/>
     <div class="combat">
+      <div class="combatButtons"> 
+        <h2 class="headerLabel wide"> <span data-i18n="combat"></span>
+          <label class="cog" data-i18n-title="show-hide-combat-actions">
+            <input class="hiddenInput" type="checkbox" name="attr_combat_toggle" value="1"/><span class="configIcon notoIcon">&#x2694;</span>
+          </label>
+        </h2>
+        <input class="showCombatButtons" type="hidden" name="attr_combat_toggle" value="0"/>
+        <div class="buttons">
+          <div class="stamina"> 
+            <label class="fieldLabelAbove" data-i18n="current-stamina"></label>
+            <input class="textField" type="text" name="attr_stamina" placeholder="0"/>
+          </div>
+          <div class="newTurn">
+            <button class="labelButton notoIcon" type="action" name="act_new-round" data-i18n-title="new-round">&#x1F504;</button>
+          </div>
+          <div class="numberOfActions"> 
+            <label class="fieldLabelAbove" data-i18n="number-of-actions">Number of Actions</label>
+            <input class="actionCounter" type="hidden" name="attr_multi-action-penalty" value="0"/>
+            <label class="selectorLabel">
+              <input class="actionCount" type="radio" name="attr_multi-action-penalty" value="0" checked="checked"/><span class="one-action">I </span>
+            </label>
+            <label class="selectorLabel">
+              <input class="actionCount" type="radio" name="attr_multi-action-penalty" value="-4"/><span class="two-actions">II</span>
+            </label>
+            <label class="selectorLabel">
+              <input class="actionCount" type="radio" name="attr_multi-action-penalty" value="-8"/><span class="three-actions">III</span>
+            </label>
+          </div>
+          <div class="grabAttack"> 
+            <button class="labelButton notoIcon" type="roll" name="roll_grab-attack" data-i18n-title="grab-attack">&#x270A;</button>
+          </div>
+          <div class="grappleAttack"> 
+            <button class="labelButton notoIcon" type="roll" name="roll_grapple-attack" data-i18n-title="grapple-attack">&#x1F93C;</button>
+          </div>
+          <div class="hitPoints">
+            <label class="fieldLabelAbove" data-i18n="current-hp"></label>
+            <input class="xPointInput" type="text" name="attr_hitpoints" placeholder="0"/>
+          </div>
+        </div>
+      </div>
       <input class="hideSection" type="hidden" name="attr_mana-tap_hider" value="0"/>
       <div class="spells"> 
         <!-- Styles are in _spellsAndWeapons.scss-->
@@ -2681,6 +2721,46 @@
     </div>
     <hr class="sectionDivider"/>
     <div class="combat">
+      <div class="combatButtons"> 
+        <h2 class="headerLabel wide"> <span data-i18n="combat"></span>
+          <label class="cog" data-i18n-title="show-hide-combat-actions">
+            <input class="hiddenInput" type="checkbox" name="attr_combat_toggle" value="1"/><span class="configIcon notoIcon">&#x2694;</span>
+          </label>
+        </h2>
+        <input class="showCombatButtons" type="hidden" name="attr_combat_toggle" value="0"/>
+        <div class="buttons">
+          <div class="stamina"> 
+            <label class="fieldLabelAbove" data-i18n="current-stamina"></label>
+            <input class="textField" type="text" name="attr_stamina" placeholder="0"/>
+          </div>
+          <div class="newTurn">
+            <button class="labelButton notoIcon" type="action" name="act_new-round" data-i18n-title="new-round">&#x1F504;</button>
+          </div>
+          <div class="numberOfActions"> 
+            <label class="fieldLabelAbove" data-i18n="number-of-actions">Number of Actions</label>
+            <input class="actionCounter" type="hidden" name="attr_multi-action-penalty" value="0"/>
+            <label class="selectorLabel">
+              <input class="actionCount" type="radio" name="attr_multi-action-penalty" value="0" checked="checked"/><span class="one-action">I </span>
+            </label>
+            <label class="selectorLabel">
+              <input class="actionCount" type="radio" name="attr_multi-action-penalty" value="-4"/><span class="two-actions">II</span>
+            </label>
+            <label class="selectorLabel">
+              <input class="actionCount" type="radio" name="attr_multi-action-penalty" value="-8"/><span class="three-actions">III</span>
+            </label>
+          </div>
+          <div class="grabAttack"> 
+            <button class="labelButton notoIcon" type="roll" name="roll_grab-attack" data-i18n-title="grab-attack">&#x270A;</button>
+          </div>
+          <div class="grappleAttack"> 
+            <button class="labelButton notoIcon" type="roll" name="roll_grapple-attack" data-i18n-title="grapple-attack">&#x1F93C;</button>
+          </div>
+          <div class="hitPoints">
+            <label class="fieldLabelAbove" data-i18n="current-hp"></label>
+            <input class="xPointInput" type="text" name="attr_hitpoints" placeholder="0"/>
+          </div>
+        </div>
+      </div>
       <input class="hideSection" type="hidden" name="attr_mana-tap_hider" value="0"/>
       <div class="spells"> 
         <!-- Styles are in _spellsAndWeapons.scss-->
@@ -7576,18 +7656,23 @@ function restoreSpellSlots(type) {
             fields.push(`repeating_spells_${id}_spell`);
             fields.push(`repeating_spells_${id}_spell-slot_max`);
             fields.push(`repeating_spells_${id}_spell-manual-reset`);
+            fields.push(`repeating_spells_${id}_tier-of-spell`);
         });
         getAttrs(fields, function(value) {
             ids.forEach(function(id) {
                 const spellName = value[`repeating_spells_${id}_spell`] || "unknown spell";
                 const slotMax = parseInt(value[`repeating_spells_${id}_spell-slot_max`], 10) || 0;
                 const manualReset = parseInt(value[`repeating_spells_${id}_spell-manual-reset`], 10) || 0;
+                const spellTier = value[`repeating_spells_${id}_tier-of-spell`];
                 //set spell-slot = to max
-                if (!manualReset) {
-                    setattrs[`repeating_spells_${id}_spell-slot`] = slotMax;
+                if (manualReset) {
+                    log("Spell Recovery", `Can't restore ${spellName}, because it's manual reset only`, "darkgreen");
+                }
+                else if (type === "tier0" && spellTier !== "0-0") {
+                    log("Spell Recovery", `Skipping ${spellName}, because it's not a Tier 0 spell`, "darkgreen");
                 }
                 else {
-                    log("Spell Recovery", `Can't restore ${spellName}, because it's manual reset only`, "darkgreen");
+                    setattrs[`repeating_spells_${id}_spell-slot`] = slotMax;
                 }
             });
 
@@ -8760,5 +8845,10 @@ on('clicked:long_rest', function() {
             setAttrs(setattrs);
         }
     });
+});
+
+on('clicked:new-round', function() {
+    restoreSpellSlots('tier0');
+    setAttrs({"multi-action-penalty": 0});
 });
 </script>

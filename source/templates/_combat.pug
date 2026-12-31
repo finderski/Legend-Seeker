@@ -1,0 +1,31 @@
+h2.headerLabel.wide 
+    span(data-i18n="combat")
+    label.cog(data-i18n-title="show-hide-combat-actions")
+        input.hiddenInput(type="checkbox", name="attr_combat_toggle", value="1")
+        span.configIcon.notoIcon &#x2694;
+input.showCombatButtons(type="hidden", name="attr_combat_toggle", value="0")
+.buttons
+    .stamina 
+        label.fieldLabelAbove(data-i18n="current-stamina")
+        input.textField(type="text", name="attr_stamina", placeholder="0")
+    .newTurn
+        button.labelButton.notoIcon(type="action", name="act_new-round", data-i18n-title="new-round") &#x1F504;
+    .numberOfActions 
+        label(class="fieldLabelAbove", data-i18n='number-of-actions') Number of Actions
+        input(class="actionCounter", type='hidden', name='attr_multi-action-penalty', value="0")
+        label(class="selectorLabel")
+            input(class="actionCount", type='radio', name='attr_multi-action-penalty', value="0" checked)
+            span(class='one-action') I 
+        label(class="selectorLabel")
+            input(class="actionCount", type='radio', name='attr_multi-action-penalty', value="-4")
+            span(class='two-actions') II
+        label(class="selectorLabel")
+            input(class="actionCount", type='radio', name='attr_multi-action-penalty', value="-8")
+            span(class='three-actions') III
+    .grabAttack 
+        button.labelButton.notoIcon(type="roll", name="roll_grab-attack", data-i18n-title="grab-attack") &#x270A;
+    .grappleAttack 
+        button.labelButton.notoIcon(type="roll", name="roll_grapple-attack", data-i18n-title="grapple-attack") &#x1F93C;
+    .hitPoints
+        label.fieldLabelAbove(data-i18n="current-hp")
+        input.xPointInput(type="text", name="attr_hitpoints", placeholder="0")

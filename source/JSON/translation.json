@@ -347,5 +347,10 @@
   "in-memory": " in memory",
   "committed-spell-copies": "committed spell copies",
   "short-rest": "Short Rest",
-  "long-rest": "Long Rest"
+  "long-rest": "Long Rest",
+  "current-stamina": "Current Stamina",
+  "current-hp": "Current HP",
+  "new-round": "New Round",
+  "grab-attack": "Grab Attack",
+  "grapple-attack": "Grapple Attack"
 }
