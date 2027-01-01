@@ -1,20 +1,51 @@
-.settingCol
+h2.headerLabel(data-i18n="core")
+.settingCol.core
     label(class="settingLabel")
-        input(class="checkboxInput", type="checkbox", name="attr_mana-tap_hider" value="1")
+        input(class="checkboxInput", type="checkbox", name="attr_apply-npc-encumbrance" value="1" checked)
         span(class="styledCheckbox")
-        span(class="styledCheckboxText", data-i18n="show-spells-on-sheet") Show Spell Slots on Sheet
-    label(class="settingLabel")
-        input(class="checkboxInput", type="checkbox", name="attr_true-legend" value="1")
-        span(class="styledCheckbox")
-        span(class="styledCheckboxText", data-i18n="true-legend") True Legend
+        span(class="styledCheckboxText", data-i18n="apply-npc-encumbrance") Apply Encumbrance to NPCs/Monsters
     label(class="settingLabel")
         input(class="checkboxInput", type="checkbox", name="attr_ignore-encumbrance" value="1")
         span(class="styledCheckbox")
         span(class="styledCheckboxText", data-i18n="ignore-encumbrance") Ignore Encumbrance
     label(class="settingLabel")
-        input(class="checkboxInput", type="checkbox", name="attr_apply-npc-encumbrance" value="1" checked)
+        input(class="checkboxInput", type="checkbox", name="attr_no_constitution" value="1")
         span(class="styledCheckbox")
-        span(class="styledCheckboxText", data-i18n="apply-npc-encumbrance") Apply Encumbrance to NPCs/Monsters
-    
+        span(class="styledCheckboxText", data-i18n="no-constitution") No Constitution
+    label(class="settingLabel")
+        input(class="checkboxInput", type="checkbox", name="attr_no_intelligence" value="1")
+        span(class="styledCheckbox")
+        span(class="styledCheckboxText", data-i18n="no-intelligence") No Intelligence
+h2.headerLabel(data-i18n="warrior")
+.settingCol.warrior
+    label(class="settingLabel")
+        input(class="checkboxInput", type="checkbox", name="attr_armor_warden" value="1")
+        span(class="styledCheckbox")
+        span(class="styledCheckboxText", data-i18n="armor-warden") Armor Warden
+    label(class="settingLabel")
+        input(class="checkboxInput", type="checkbox", name="attr_improved_armor_warden" value="1")
+        span(class="styledCheckbox")
+        span(class="styledCheckboxText", data-i18n="improved-armor-warden") Improved Armor Warden
+h2.headerLabel(data-i18n="wizard")
+.settingCol.wizard
+    label(class="settingLabel")
+        input(class="checkboxInput", type="checkbox", name="attr_mana-tap_hider" value="1")
+        span(class="styledCheckbox")
+        span(class="styledCheckboxText", data-i18n="show-spells-on-sheet") Show Spell Slots on Sheet
+    label(class="settingLabel")
+        input(class="checkboxInput", type="checkbox", name="attr_towerless-wizard" value="1")
+        span(class="styledCheckbox")
+        span(class="styledCheckboxText", data-i18n="towerless-wizard") Towerless Wizard
+h2.headerLabel(data-i18n="edges")
+.settingCol.edges
+    label(class="settingLabel")
+        input(class="checkboxInput", type="checkbox", name="attr_true-legend" value="1")
+        span(class="styledCheckbox")
+        span(class="styledCheckboxText", data-i18n="true-legend") True Legend
+    input.meetsBAB(type="hidden", name="attr_eligible_for_double_crit", value="0")
+    label(class="settingLabel doubleCrit")
+        input(class="checkboxInput", type="checkbox", name="attr_double-crit" value="1")
+        span(class="styledCheckbox")
+        span(class="styledCheckboxText", data-i18n="double-crit") Double Crit
 .footer 
     p(class='credit', data-i18n='armor-credit')

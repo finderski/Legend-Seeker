@@ -5758,18 +5758,47 @@
   </div>
   <div class="sheetSettings">
     <h1 class="headerLabel" data-i18n="settings">Settings</h1>
-    <div class="settingCol">
+    <h2 class="headerLabel" data-i18n="core"></h2>
+    <div class="settingCol core">
       <label class="settingLabel">
-        <input class="checkboxInput" type="checkbox" name="attr_mana-tap_hider" value="1"/><span class="styledCheckbox"></span><span class="styledCheckboxText" data-i18n="show-spells-on-sheet">Show Spell Slots on Sheet</span>
-      </label>
-      <label class="settingLabel">
-        <input class="checkboxInput" type="checkbox" name="attr_true-legend" value="1"/><span class="styledCheckbox"></span><span class="styledCheckboxText" data-i18n="true-legend">True Legend</span>
+        <input class="checkboxInput" type="checkbox" name="attr_apply-npc-encumbrance" value="1" checked="checked"/><span class="styledCheckbox"></span><span class="styledCheckboxText" data-i18n="apply-npc-encumbrance">Apply Encumbrance to NPCs/Monsters</span>
       </label>
       <label class="settingLabel">
         <input class="checkboxInput" type="checkbox" name="attr_ignore-encumbrance" value="1"/><span class="styledCheckbox"></span><span class="styledCheckboxText" data-i18n="ignore-encumbrance">Ignore Encumbrance</span>
       </label>
       <label class="settingLabel">
-        <input class="checkboxInput" type="checkbox" name="attr_apply-npc-encumbrance" value="1" checked="checked"/><span class="styledCheckbox"></span><span class="styledCheckboxText" data-i18n="apply-npc-encumbrance">Apply Encumbrance to NPCs/Monsters</span>
+        <input class="checkboxInput" type="checkbox" name="attr_no_constitution" value="1"/><span class="styledCheckbox"></span><span class="styledCheckboxText" data-i18n="no-constitution">No Constitution</span>
+      </label>
+      <label class="settingLabel">
+        <input class="checkboxInput" type="checkbox" name="attr_no_intelligence" value="1"/><span class="styledCheckbox"></span><span class="styledCheckboxText" data-i18n="no-intelligence">No Intelligence</span>
+      </label>
+    </div>
+    <h2 class="headerLabel" data-i18n="warrior"></h2>
+    <div class="settingCol warrior">
+      <label class="settingLabel">
+        <input class="checkboxInput" type="checkbox" name="attr_armor_warden" value="1"/><span class="styledCheckbox"></span><span class="styledCheckboxText" data-i18n="armor-warden">Armor Warden</span>
+      </label>
+      <label class="settingLabel">
+        <input class="checkboxInput" type="checkbox" name="attr_improved_armor_warden" value="1"/><span class="styledCheckbox"></span><span class="styledCheckboxText" data-i18n="improved-armor-warden">Improved Armor Warden</span>
+      </label>
+    </div>
+    <h2 class="headerLabel" data-i18n="wizard"></h2>
+    <div class="settingCol wizard">
+      <label class="settingLabel">
+        <input class="checkboxInput" type="checkbox" name="attr_mana-tap_hider" value="1"/><span class="styledCheckbox"></span><span class="styledCheckboxText" data-i18n="show-spells-on-sheet">Show Spell Slots on Sheet</span>
+      </label>
+      <label class="settingLabel">
+        <input class="checkboxInput" type="checkbox" name="attr_towerless-wizard" value="1"/><span class="styledCheckbox"></span><span class="styledCheckboxText" data-i18n="towerless-wizard">Towerless Wizard</span>
+      </label>
+    </div>
+    <h2 class="headerLabel" data-i18n="edges"></h2>
+    <div class="settingCol edges">
+      <label class="settingLabel">
+        <input class="checkboxInput" type="checkbox" name="attr_true-legend" value="1"/><span class="styledCheckbox"></span><span class="styledCheckboxText" data-i18n="true-legend">True Legend</span>
+      </label>
+      <input class="meetsBAB" type="hidden" name="attr_eligible_for_double_crit" value="0"/>
+      <label class="settingLabel doubleCrit">
+        <input class="checkboxInput" type="checkbox" name="attr_double-crit" value="1"/><span class="styledCheckbox"></span><span class="styledCheckboxText" data-i18n="double-crit">Double Crit</span>
       </label>
     </div>
     <div class="footer"> 
@@ -6644,8 +6673,6 @@ on('change:current_character_type change:monster_size', function() {
 });
 
 //Size Change means we need to recalculate the adjusted attribute scores for NPCs/Monsters
-
-
 //Update Attribute Modifiers when Core Attributes Change
 coreAttributes.forEach(attribute => {
     on(`change:${attribute}`, function (eventInfo) {
@@ -7015,7 +7042,11 @@ on('change:level', function(eventInfo) {
     setAttrs({'show_npc_stamina': npcLevel > 0 ? '1' : '0'});
 });
 
-
+/* ---- Determine Eligibility for Double Crit ---- */
+on('change:attr_base_attack_bonus', function(eventInfo) {
+    const bab = parseInt(eventInfo.newValue) || 0;
+    setAttrs({'eligible_for_double_crit': bab >= 8 ? '1' : '0'});
+});
 
   /* ---- Button Bar Clicks ---- */
 const buttonlist = [

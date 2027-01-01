@@ -359,5 +359,12 @@
   "resistances": "Resistances",
   "enter-resistances-here": "Enter resistances here...",
   "immunities": "Immunities",
-  "enter-immunities-here": "Enter immunities here..."
+  "enter-immunities-here": "Enter immunities here...",
+  "core": "Core",
+  "no-constitution": "No Constitution",
+  "no-intelligence": "No Intelligence",
+  "double-crit": "Double Crit",
+  "warrior": "Warrior",
+  "wizard": "Wizard",
+  "improved-armor-warden": "Improved Armor Warden"
 }

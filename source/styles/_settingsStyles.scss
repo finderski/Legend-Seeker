@@ -30,6 +30,10 @@
                     font-size: 1.5em;
                 }
             }
+            .meetsBAB[value="0"] + .doubleCrit {
+                opacity: 0.5;
+                pointer-events: none;
+            }
         }
         .footer {
             margin: 20px 0 0 0;

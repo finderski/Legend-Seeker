@@ -125,8 +125,6 @@ on('change:current_character_type change:monster_size', function() {
 });
 
 //Size Change means we need to recalculate the adjusted attribute scores for NPCs/Monsters
-
-
 //Update Attribute Modifiers when Core Attributes Change
 coreAttributes.forEach(attribute => {
     on(`change:${attribute}`, function (eventInfo) {
@@ -496,5 +494,9 @@ on('change:level', function(eventInfo) {
     setAttrs({'show_npc_stamina': npcLevel > 0 ? '1' : '0'});
 });
 
-
+/* ---- Determine Eligibility for Double Crit ---- */
+on('change:attr_base_attack_bonus', function(eventInfo) {
+    const bab = parseInt(eventInfo.newValue) || 0;
+    setAttrs({'eligible_for_double_crit': bab >= 8 ? '1' : '0'});
+});
 
