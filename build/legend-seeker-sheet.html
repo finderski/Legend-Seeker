@@ -6677,10 +6677,18 @@ on('change:current_character_type change:monster_size', function() {
 coreAttributes.forEach(attribute => {
     on(`change:${attribute}`, function (eventInfo) {
         const attScore = Math.floor((parseInt(eventInfo.newValue) || 0));
-        getAttrs(['current_character_type','monster_size'], function(v) {
+        getAttrs(['current_character_type','monster_size', 'monster_type', 'no_constitution'], function(v) {
             const currentCharacterType = parseInt(v.current_character_type) || 1;
+            const noConstitution = parseInt(v.no_constitution) || 0;
+            const monsterType = v.monster_type;
             const attrsToSet = {};
-            if (currentCharacterType === 4) {
+            if (attribute === 'constitution' && (monsterType === "Construct" || noConstitution)) {
+                attrsToSet[`${attribute}_adjusted`] = 0;
+                attrsToSet[`${attribute}_modifier`] = 0;
+                setAttrs(attrsToSet);
+                return;
+            }
+            else if (currentCharacterType === 4) {
                 // if the character is an NPC, we need to get the sizeModifiers for the monster size and calculate the adjusted attribute score
                 const monsterSize = v.monster_size || 'medium';
                 const sizeModifier = sizeModifiers[monsterSize.toLowerCase()]["attributeMods"][`${attribute}Mod`];
@@ -7043,7 +7051,7 @@ on('change:level', function(eventInfo) {
 });
 
 /* ---- Determine Eligibility for Double Crit ---- */
-on('change:attr_base_attack_bonus', function(eventInfo) {
+on('change:base_attack_bonus', function(eventInfo) {
     const bab = parseInt(eventInfo.newValue) || 0;
     setAttrs({'eligible_for_double_crit': bab >= 8 ? '1' : '0'});
 });
